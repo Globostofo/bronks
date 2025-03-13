@@ -6,14 +6,17 @@ project(bronksgl
         VERSION 0.0.0
         LANGUAGES CXX C)
 
+file(COPY res DESTINATION "${CMAKE_BINARY_DIR}")
+
 add_subdirectory(external/glm)
 
 find_package(OpenGL REQUIRED)
 find_package(GLEW REQUIRED)
 
 set(SOURCES
-    src/global.cpp
+    src/utils.cpp
     src/window.cpp
+    src/triangle.cpp
 )
 
 set(ALL_LIBS

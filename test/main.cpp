@@ -1,14 +1,18 @@
 #include "window.h"
+#include "triangle.h"
 
 int main()
 {
-    BronksGL::Window win("My window");
+    BronksGL::Window window("My window");
+    BronksGL::Triangle triangle = {};
 
     do
     {
-        win.render();
+        triangle.draw();
+        window.render();
     }
-    while (glfwGetKey(win.glfwWindow, GLFW_KEY_ESCAPE ) != GLFW_PRESS &&
-           glfwWindowShouldClose(win.glfwWindow) == 0);
+    while (glfwGetKey(window.glfwWindow, GLFW_KEY_ESCAPE ) != GLFW_PRESS &&
+           glfwWindowShouldClose(window.glfwWindow) == 0);
+
     return 0;
 }

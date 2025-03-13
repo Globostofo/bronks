@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+#include "utils.h"
+
 BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const glm::dvec4 &backgroundColor)
 {
     // Initialise GLFW
@@ -37,7 +39,9 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     glfwSetInputMode(glfwWindow, GLFW_STICKY_KEYS, GL_TRUE);
 
     // Background color
-	glClearColor(backgroundColor.x, backgroundColor.y, backgroundColor.z, backgroundColor.w);
+    glClearColor(backgroundColor.x, backgroundColor.y, backgroundColor.z, backgroundColor.w);
+
+    shader = Utils::LoadShaders("res/VertexShader.vert", "res/FragmentShader.frag");
 }
 
 void BronksGL::Window::render()
@@ -46,6 +50,9 @@ void BronksGL::Window::render()
     glfwSwapBuffers(glfwWindow);
     glfwPollEvents();
 
-    // Clear the screen. It's not mentioned before Tutorial 02, but it can cause flickering, so it's there nonetheless.
-    glClear(GL_COLOR_BUFFER_BIT);
+    // Clear the screen
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    
+    // Use our shader
+    glUseProgram(shader);
 }

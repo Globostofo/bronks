@@ -18,6 +18,7 @@ public:
     void render();
 
     GLFWwindow *glfwWindow;
+    GLuint shader;
 };
 
 }
