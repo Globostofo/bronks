@@ -1,8 +1,8 @@
-#include "window.h"
+#include "bronks/window.h"
 
 #include <iostream>
 
-#include "utils.h"
+#include "bronks/utils.h"
 
 BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const glm::dvec4 &backgroundColor)
 {
@@ -14,26 +14,29 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     }
 
     glfwWindowHint(GLFW_SAMPLES, 4);               // 4x antialiasing
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3); // We want OpenGL 3.3
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);           // To make MacOS happy; should not be needed
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4); // We want OpenGL 4.6
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); // We don't want the old OpenGL
+    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);           // To make MacOS happy; should not be needed
 
     // Open a window and create its OpenGL context
     glfwWindow = glfwCreateWindow(size.x, size.y, name.c_str(), NULL, NULL);
     if (glfwWindow == NULL)
     {
-        fprintf(stderr, "Failed to open GLFW window.\n");
+        std::cerr << "Failed to open GLFW window." << std::endl;
         glfwTerminate();
         return;
     }
-    glfwMakeContextCurrent(glfwWindow); // Initialize GLEW
-    glewExperimental = true;            // Needed in core profile
-    if (glewInit() != GLEW_OK)
+    glfwMakeContextCurrent(glfwWindow);
+
+    // Initialize GLAD
+    if (!gladLoadGLLoader((GLADloadproc) glfwGetProcAddress))
     {
-        fprintf(stderr, "Failed to initialize GLEW\n");
+        std::cerr << "Failed to initialize GLAD" << std::endl;
         return;
     }
+
+    glfwSetFramebufferSizeCallback(glfwWindow, framebuffer_size_callback);
 
     // Ensure we can capture the escape key being pressed below
     glfwSetInputMode(glfwWindow, GLFW_STICKY_KEYS, GL_TRUE);
@@ -42,6 +45,11 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     glClearColor(backgroundColor.x, backgroundColor.y, backgroundColor.z, backgroundColor.w);
 
     shader = Utils::LoadShaders("res/VertexShader.vert", "res/FragmentShader.frag");
+}
+
+BronksGL::Window::~Window()
+{
+    glfwTerminate();
 }
 
 void BronksGL::Window::render()
@@ -55,4 +63,9 @@ void BronksGL::Window::render()
     
     // Use our shader
     glUseProgram(shader);
+}
+
+void BronksGL::Window::framebuffer_size_callback(GLFWwindow *window, int width, int height)
+{
+    glViewport(0, 0, width, height);
 }

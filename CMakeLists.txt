@@ -8,10 +8,10 @@ project(bronksgl
 
 file(COPY res DESTINATION "${CMAKE_BINARY_DIR}")
 
-add_subdirectory(external/glm)
-
 find_package(OpenGL REQUIRED)
-find_package(GLEW REQUIRED)
+
+add_subdirectory(external/glad)
+add_subdirectory(external/glm)
 
 set(SOURCES
     src/utils.cpp
@@ -22,7 +22,7 @@ set(SOURCES
 set(ALL_LIBS
     ${OPENGL_LIBRARY}
     glfw
-    ${GLEW_LIBRARIES}
+    glad
     glm
 )
 

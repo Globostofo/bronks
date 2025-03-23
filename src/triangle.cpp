@@ -1,4 +1,4 @@
-#include "triangle.h"
+#include "bronks/triangle.h"
 
 BronksGL::Triangle::Triangle()
 {

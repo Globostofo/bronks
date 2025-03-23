@@ -2,7 +2,7 @@
 #define UTILS_H
 
 #include <string>
-#include <GL/glew.h>
+#include <glad/glad.h>
 
 namespace BronksGL
 {

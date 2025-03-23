@@ -1,7 +1,7 @@
 #ifndef TRIANGLE_H
 #define TRIANGLE_H
 
-#include <GL/glew.h>
+#include <glad/glad.h>
 
 namespace BronksGL
 {

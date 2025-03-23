@@ -1,5 +1,5 @@
-#include "window.h"
-#include "triangle.h"
+#include "bronks/window.h"
+#include "bronks/triangle.h"
 
 int main()
 {
@@ -12,7 +12,7 @@ int main()
         window.render();
     }
     while (glfwGetKey(window.glfwWindow, GLFW_KEY_ESCAPE ) != GLFW_PRESS &&
-           glfwWindowShouldClose(window.glfwWindow) == 0);
+           !glfwWindowShouldClose(window.glfwWindow));
 
     return 0;
 }
