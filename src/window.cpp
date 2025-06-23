@@ -4,12 +4,12 @@
 
 #include "bronks/utils.h"
 
-BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const glm::dvec4 &backgroundColor)
+BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const glm::dvec4 &background_color)
 {
     // Initialise GLFW
     if (!glfwInit())
     {
-        fprintf(stderr, "Failed to initialize GLFW\n");
+        std::cerr << "Failed to initialize GLFW" << std::endl;
         return;
     }
 
@@ -20,14 +20,14 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);           // To make MacOS happy; should not be needed
 
     // Open a window and create its OpenGL context
-    glfwWindow = glfwCreateWindow(size.x, size.y, name.c_str(), NULL, NULL);
-    if (glfwWindow == NULL)
+    glfw_window = glfwCreateWindow(size.x, size.y, name.c_str(), NULL, NULL);
+    if (glfw_window == NULL)
     {
         std::cerr << "Failed to open GLFW window." << std::endl;
         glfwTerminate();
         return;
     }
-    glfwMakeContextCurrent(glfwWindow);
+    glfwMakeContextCurrent(glfw_window);
 
     // Initialize GLAD
     if (!gladLoadGLLoader((GLADloadproc) glfwGetProcAddress))
@@ -36,13 +36,13 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
         return;
     }
 
-    glfwSetFramebufferSizeCallback(glfwWindow, framebuffer_size_callback);
+    glfwSetFramebufferSizeCallback(glfw_window, framebuffer_size_callback);
 
     // Ensure we can capture the escape key being pressed below
-    glfwSetInputMode(glfwWindow, GLFW_STICKY_KEYS, GL_TRUE);
+    glfwSetInputMode(glfw_window, GLFW_STICKY_KEYS, GL_TRUE);
 
     // Background color
-    glClearColor(backgroundColor.x, backgroundColor.y, backgroundColor.z, backgroundColor.w);
+    glClearColor(background_color.x, background_color.y, background_color.z, background_color.w);
 
     shader = Utils::LoadShaders("res/VertexShader.vert", "res/FragmentShader.frag");
 }
@@ -52,10 +52,15 @@ BronksGL::Window::~Window()
     glfwTerminate();
 }
 
+bool BronksGL::Window::should_close()
+{
+    return glfwWindowShouldClose(glfw_window);
+}
+
 void BronksGL::Window::render()
 {
     // Swap buffers
-    glfwSwapBuffers(glfwWindow);
+    glfwSwapBuffers(glfw_window);
     glfwPollEvents();
 
     // Clear the screen

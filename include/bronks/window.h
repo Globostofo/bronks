@@ -13,14 +13,16 @@ namespace BronksGL
 class Window
 {
 public:
-    Window(const std::string &name, const glm::ivec2 &size = glm::ivec2(800, 600), const glm::dvec4 &backgroundColor = glm::dvec4(0, 0, 0, 0));
+    Window(const std::string &name, const glm::ivec2 &size = glm::ivec2(800, 600), const glm::dvec4 &background_color = glm::dvec4(0, 0, 0, 0));
     ~Window();
 
+    bool should_close();
     void render();
 
+private:
     static void framebuffer_size_callback(GLFWwindow *window, int width, int height);
 
-    GLFWwindow *glfwWindow;
+    GLFWwindow *glfw_window;
     GLuint shader;
 };
 
