@@ -14,9 +14,8 @@ public:
 
     void draw();
 
-    GLuint vertexArrayID;
-    GLfloat g_vertex_buffer_data[9];
-    GLuint vertexbuffer;                // This will identify our vertex buffer
+    float vertices[9];
+    unsigned int vbo;
 };
 
 }

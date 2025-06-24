@@ -1,101 +1,77 @@
 #include "bronks/utils.h"
 
+#include <glad/glad.h>
 #include <fstream>
 #include <iostream>
 #include <sstream>
 #include <vector>
 
-GLuint BronksGL::Utils::LoadShaders(const std::string &vertex_file_path, const std::string &fragment_file_path)
+unsigned int BronksGL::Utils::LoadShader(const std::string &shader_file_path, const unsigned short shader_type)
 {
-    // Create the shaders
-    GLuint VertexShaderID = glCreateShader(GL_VERTEX_SHADER);
-    GLuint FragmentShaderID = glCreateShader(GL_FRAGMENT_SHADER);
+    unsigned int shader = glCreateShader(shader_type);
 
-    // Read the Vertex Shader code from the file
-    std::string VertexShaderCode;
-    std::ifstream VertexShaderStream(vertex_file_path, std::ios::in);
-    if (VertexShaderStream.is_open())
+    std::string shader_code;
+    std::ifstream shader_stream(shader_file_path, std::ios::in);
+    if (shader_stream.is_open())
     {
         std::stringstream sstr;
-        sstr << VertexShaderStream.rdbuf();
-        VertexShaderCode = sstr.str();
-        VertexShaderStream.close();
+        sstr << shader_stream.rdbuf();
+        shader_code = sstr.str();
+        shader_stream.close();
     }
     else
     {
-        printf("Impossible to open %s\n", vertex_file_path.c_str());
-        getchar();
+        std::cerr << "Impossible to open shader " << shader_file_path << std::endl;
         return 0;
     }
 
-    // Read the Fragment Shader code from the file
-    std::string FragmentShaderCode;
-    std::ifstream FragmentShaderStream(fragment_file_path, std::ios::in);
-    if (FragmentShaderStream.is_open())
+    //Compile shader
+    std::cout << "Compiling shader " << shader_file_path << std::endl;
+    char const *shader_code_pointer = shader_code.c_str();
+    glShaderSource(shader, 1, &shader_code_pointer, NULL);
+    glCompileShader(shader);
+
+    // Check shader
+    int success;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+    if (!success)
     {
-        std::stringstream sstr;
-        sstr << FragmentShaderStream.rdbuf();
-        FragmentShaderCode = sstr.str();
-        FragmentShaderStream.close();
+        char error[512];
+        glGetShaderInfoLog(shader, 512, NULL, error);
+        std::cerr << "Error while compiling shader " << shader_file_path << " :" << std::endl << error << std::endl;
     }
 
-    GLint Result = GL_FALSE;
-    int InfoLogLength;
+    return shader;
+}
 
-    // Compile Vertex Shader
-    printf("Compiling shader : %s\n", vertex_file_path.c_str());
-    char const *VertexSourcePointer = VertexShaderCode.c_str();
-    glShaderSource(VertexShaderID, 1, &VertexSourcePointer, NULL);
-    glCompileShader(VertexShaderID);
-
-    // Check Vertex Shader
-    glGetShaderiv(VertexShaderID, GL_COMPILE_STATUS, &Result);
-    glGetShaderiv(VertexShaderID, GL_INFO_LOG_LENGTH, &InfoLogLength);
-    if (InfoLogLength > 0)
-    {
-        std::vector<char> VertexShaderErrorMessage(InfoLogLength + 1);
-        glGetShaderInfoLog(VertexShaderID, InfoLogLength, NULL, &VertexShaderErrorMessage[0]);
-        printf("%s\n", &VertexShaderErrorMessage[0]);
-    }
-
-    // Compile Fragment Shader
-    printf("Compiling shader : %s\n", fragment_file_path.c_str());
-    char const *FragmentSourcePointer = FragmentShaderCode.c_str();
-    glShaderSource(FragmentShaderID, 1, &FragmentSourcePointer, NULL);
-    glCompileShader(FragmentShaderID);
-
-    // Check Fragment Shader
-    glGetShaderiv(FragmentShaderID, GL_COMPILE_STATUS, &Result);
-    glGetShaderiv(FragmentShaderID, GL_INFO_LOG_LENGTH, &InfoLogLength);
-    if (InfoLogLength > 0)
-    {
-        std::vector<char> FragmentShaderErrorMessage(InfoLogLength + 1);
-        glGetShaderInfoLog(FragmentShaderID, InfoLogLength, NULL, &FragmentShaderErrorMessage[0]);
-        printf("%s\n", &FragmentShaderErrorMessage[0]);
-    }
+unsigned int BronksGL::Utils::LoadShaders(const std::string &vertex_file_path, const std::string &fragment_file_path)
+{
+    // Create the shaders
+    int vertex_shader = LoadShader(vertex_file_path, GL_VERTEX_SHADER);
+    int fragment_shader = LoadShader(fragment_file_path, GL_FRAGMENT_SHADER);
 
     // Link the program
-    printf("Linking program\n");
-    GLuint ProgramID = glCreateProgram();
-    glAttachShader(ProgramID, VertexShaderID);
-    glAttachShader(ProgramID, FragmentShaderID);
-    glLinkProgram(ProgramID);
+    std::cout << "Linking program" << std::endl;
+    unsigned int program = glCreateProgram();
+    glAttachShader(program, vertex_shader);
+    glAttachShader(program, fragment_shader);
+    glLinkProgram(program);
 
     // Check the program
-    glGetProgramiv(ProgramID, GL_LINK_STATUS, &Result);
-    glGetProgramiv(ProgramID, GL_INFO_LOG_LENGTH, &InfoLogLength);
-    if (InfoLogLength > 0)
+    int success;
+    glGetProgramiv(program, GL_LINK_STATUS, &success);
+    if (!success)
     {
-        std::vector<char> ProgramErrorMessage(InfoLogLength + 1);
-        glGetProgramInfoLog(ProgramID, InfoLogLength, NULL, &ProgramErrorMessage[0]);
-        printf("%s\n", &ProgramErrorMessage[0]);
+        char error[512];
+        glGetProgramInfoLog(program, 512, NULL, error);
+        std::cerr << "Error while linking program :" << std::endl << error << std::endl;
     }
 
-    glDetachShader(ProgramID, VertexShaderID);
-    glDetachShader(ProgramID, FragmentShaderID);
+    glDetachShader(program, vertex_shader);
+    glDetachShader(program, fragment_shader);
+    
+    glDeleteShader(vertex_shader);
+    glDeleteShader(fragment_shader);
 
-    glDeleteShader(VertexShaderID);
-    glDeleteShader(FragmentShaderID);
-
-    return ProgramID;
+    return program;
 }
