@@ -15,7 +15,7 @@ public:
     void draw();
 
     float vertices[9];
-    unsigned int vbo;
+    unsigned int vao, vbo;
 };
 
 }
