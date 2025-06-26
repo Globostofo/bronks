@@ -1,5 +1,4 @@
-#ifndef TRIANGLE_H
-#define TRIANGLE_H
+#pragma once
 
 namespace BronksGL
 {
@@ -18,5 +17,3 @@ private:
 };
 
 }
-
-#endif

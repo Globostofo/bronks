@@ -1,5 +1,4 @@
-#ifndef RECTANGLE_H
-#define RECTANGLE_H
+#pragma once
 
 namespace BronksGL
 {
@@ -20,5 +19,3 @@ private:
 };
 
 }
-
-#endif
