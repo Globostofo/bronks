@@ -17,6 +17,7 @@ set(SOURCES
     src/utils.cpp
     src/window.cpp
     src/triangle.cpp
+    src/rectangle.cpp
 )
 
 set(ALL_LIBS

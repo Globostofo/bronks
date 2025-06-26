@@ -1,15 +1,17 @@
 #include "bronks/triangle.h"
 
+#include <glad/glad.h>
+
 BronksGL::Triangle::Triangle()
 {
-    vertices[0] = -1.0f;
-    vertices[1] = -1.0f;
+    vertices[0] = 0.0f;
+    vertices[1] = 0.5f;
     vertices[2] = 0.0f;
-    vertices[3] = 1.0f;
-    vertices[4] = -1.0f;
+    vertices[3] = -0.5f;
+    vertices[4] = 0.0f;
     vertices[5] = 0.0f;
-    vertices[6] = 0.0f;
-    vertices[7] = 1.0f;
+    vertices[6] = 0.5f;
+    vertices[7] = 0.0f;
     vertices[8] = 0.0f;
 
     glGenVertexArrays(1, &vao);

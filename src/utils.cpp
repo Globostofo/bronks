@@ -6,9 +6,9 @@
 #include <sstream>
 #include <vector>
 
-unsigned int BronksGL::Utils::LoadShader(const std::string &shader_file_path, const unsigned short shader_type)
+unsigned BronksGL::Utils::LoadShader(const std::string &shader_file_path, const unsigned short shader_type)
 {
-    unsigned int shader = glCreateShader(shader_type);
+    unsigned shader = glCreateShader(shader_type);
 
     std::string shader_code;
     std::ifstream shader_stream(shader_file_path, std::ios::in);
@@ -44,7 +44,7 @@ unsigned int BronksGL::Utils::LoadShader(const std::string &shader_file_path, co
     return shader;
 }
 
-unsigned int BronksGL::Utils::LoadShaders(const std::string &vertex_file_path, const std::string &fragment_file_path)
+unsigned BronksGL::Utils::LoadShaders(const std::string &vertex_file_path, const std::string &fragment_file_path)
 {
     // Create the shaders
     int vertex_shader = LoadShader(vertex_file_path, GL_VERTEX_SHADER);
@@ -52,7 +52,7 @@ unsigned int BronksGL::Utils::LoadShaders(const std::string &vertex_file_path, c
 
     // Link the program
     std::cout << "Linking program" << std::endl;
-    unsigned int program = glCreateProgram();
+    unsigned program = glCreateProgram();
     glAttachShader(program, vertex_shader);
     glAttachShader(program, fragment_shader);
     glLinkProgram(program);

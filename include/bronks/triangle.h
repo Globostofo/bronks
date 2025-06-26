@@ -1,8 +1,6 @@
 #ifndef TRIANGLE_H
 #define TRIANGLE_H
 
-#include <glad/glad.h>
-
 namespace BronksGL
 {
 
@@ -14,8 +12,9 @@ public:
 
     void draw();
 
+private:
     float vertices[9];
-    unsigned int vao, vbo;
+    unsigned vao, vbo;
 };
 
 }
