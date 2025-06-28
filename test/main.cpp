@@ -1,6 +1,6 @@
-#include "bronks/window.h"
-#include "bronks/triangle.h"
 #include "bronks/rectangle.h"
+#include "bronks/triangle.h"
+#include "bronks/window.h"
 
 int main()
 {

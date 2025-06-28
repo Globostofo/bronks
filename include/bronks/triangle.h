@@ -16,4 +16,4 @@ private:
     unsigned vao, vbo;
 };
 
-}
+} // namespace BronksGL
