@@ -48,10 +48,6 @@ BronksGL::Rectangle::Rectangle()
     glEnableVertexAttribArray(0);
 }
 
-BronksGL::Rectangle::~Rectangle()
-{
-}
-
 void BronksGL::Rectangle::draw()
 {
     glBindVertexArray(vao);

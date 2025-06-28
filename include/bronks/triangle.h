@@ -7,7 +7,6 @@ class Triangle
 {
 public:
     Triangle();
-    ~Triangle();
 
     void draw();
 

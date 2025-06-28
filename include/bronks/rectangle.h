@@ -7,7 +7,6 @@ class Rectangle
 {
 public:
     Rectangle();
-    ~Rectangle();
 
     void draw();
 
