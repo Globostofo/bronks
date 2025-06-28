@@ -65,8 +65,8 @@ void BronksGL::Window::render()
     // Clear the screen
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    // Use our shader
-    glUseProgram(program->get_id());
+    // Use our shaders
+    program->use();
 }
 
 void BronksGL::Window::framebuffer_size_callback(GLFWwindow *window, int width, int height)

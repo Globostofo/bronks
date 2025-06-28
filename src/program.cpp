@@ -24,6 +24,11 @@ BronksGL::Program::Program(const Shader &vertex_shader, const Shader &fragment_s
     glDetachShader(id, fragment_shader.get_id());
 }
 
+void BronksGL::Program::use() const
+{
+    glUseProgram(id);
+}
+
 unsigned BronksGL::Program::get_id() const
 {
     return id;
