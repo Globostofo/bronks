@@ -1,10 +1,12 @@
 #pragma once
 
 #include <glad/glad.h>
+
+#include "bronks/program.h"
 #include <GLFW/glfw3.h>
-#include <string>
 #include <glm/vec2.hpp>
 #include <glm/vec4.hpp>
+#include <string>
 
 namespace BronksGL
 {
@@ -22,7 +24,7 @@ private:
     static void framebuffer_size_callback(GLFWwindow *window, int width, int height);
 
     GLFWwindow *glfw_window;
-    int shader;
+    Program *program;
 };
 
-}
+} // namespace BronksGL

@@ -14,8 +14,9 @@ add_subdirectory(external/glad)
 add_subdirectory(external/glm)
 
 set(SOURCES
-    src/utils.cpp
     src/window.cpp
+    src/shader.cpp
+    src/program.cpp
     src/triangle.cpp
     src/rectangle.cpp
 )

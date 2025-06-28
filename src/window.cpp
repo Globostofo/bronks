@@ -1,8 +1,7 @@
 #include "bronks/window.h"
 
+#include "bronks/shader.h"
 #include <iostream>
-
-#include "bronks/utils.h"
 
 BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const glm::dvec4 &background_color)
 {
@@ -30,7 +29,7 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     glfwMakeContextCurrent(glfw_window);
 
     // Initialize GLAD
-    if (!gladLoadGLLoader((GLADloadproc) glfwGetProcAddress))
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
     {
         std::cerr << "Failed to initialize GLAD" << std::endl;
         return;
@@ -44,7 +43,7 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     // Background color
     glClearColor(background_color.x, background_color.y, background_color.z, background_color.w);
 
-    shader = Utils::LoadShaders("res/shaders/VertexShader.vert", "res/shaders/FragmentShader.frag");
+    program = new Program(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag",GL_FRAGMENT_SHADER));
 }
 
 BronksGL::Window::~Window()
@@ -65,9 +64,9 @@ void BronksGL::Window::render()
 
     // Clear the screen
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    
+
     // Use our shader
-    glUseProgram(shader);
+    glUseProgram(program->get_id());
 }
 
 void BronksGL::Window::framebuffer_size_callback(GLFWwindow *window, int width, int height)
