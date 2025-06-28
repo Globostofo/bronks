@@ -47,7 +47,7 @@ BronksGL::Triangle::Triangle()
     glEnableVertexAttribArray(1);
 }
 
-void BronksGL::Triangle::draw()
+void BronksGL::Triangle::draw() const
 {
     glBindVertexArray(vao);
     // Draw the triangle !

@@ -8,7 +8,7 @@ class Rectangle
 public:
     Rectangle();
 
-    void draw();
+    void draw() const;
 
 private:
     static const unsigned INDEXES[6];

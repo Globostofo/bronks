@@ -8,7 +8,7 @@ class Triangle
 public:
     Triangle();
 
-    void draw();
+    void draw() const;
 
 private:
     float vertices[18];

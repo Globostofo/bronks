@@ -51,12 +51,12 @@ BronksGL::Window::~Window()
     glfwTerminate();
 }
 
-bool BronksGL::Window::should_close()
+bool BronksGL::Window::should_close() const
 {
     return glfwWindowShouldClose(glfw_window);
 }
 
-void BronksGL::Window::render()
+void BronksGL::Window::render() const
 {
     // Swap buffers
     glfwSwapBuffers(glfw_window);

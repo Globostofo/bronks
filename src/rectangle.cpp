@@ -48,7 +48,7 @@ BronksGL::Rectangle::Rectangle()
     glEnableVertexAttribArray(0);
 }
 
-void BronksGL::Rectangle::draw()
+void BronksGL::Rectangle::draw() const
 {
     glBindVertexArray(vao);
     // Draw the rectangle !
