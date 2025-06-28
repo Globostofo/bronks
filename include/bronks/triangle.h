@@ -12,7 +12,7 @@ public:
     void draw();
 
 private:
-    float vertices[9];
+    float vertices[18];
     unsigned vao, vbo;
 };
 
