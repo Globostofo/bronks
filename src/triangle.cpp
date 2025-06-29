@@ -4,24 +4,11 @@
 
 BronksGL::Triangle::Triangle()
 {
-    vertices[0] = 0.0f;
-    vertices[1] = 0.5f;
-    vertices[2] = 0.0f;
-    vertices[3] = 1.0f;
-    vertices[4] = 0.0f;
-    vertices[5] = 0.0f;
-    vertices[6] = -0.5f;
-    vertices[7] = 0.0f;
-    vertices[8] = 0.0f;
-    vertices[9] = 0.0f;
-    vertices[10] = 1.0f;
-    vertices[11] = 0.0f;
-    vertices[12] = 0.5f;
-    vertices[13] = 0.0f;
-    vertices[14] = 0.0f;
-    vertices[15] = 0.0f;
-    vertices[16] = 0.0f;
-    vertices[17] = 1.0f;
+    float vertices[] = {
+        0.0f, 0.5f, 0.0f, 1.0f, 0.0f, 0.0f, 0.5f, 1.0f,
+        -0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
+        0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f
+    };
 
     glGenVertexArrays(1, &vao);
     glBindVertexArray(vao);
@@ -38,13 +25,16 @@ BronksGL::Triangle::Triangle()
         3,                 // size
         GL_FLOAT,          // type
         GL_FALSE,          // normalized?
-        6 * sizeof(float), // stride
+        8 * sizeof(float), // stride
         (void *)0          // array buffer offset
     );
     glEnableVertexAttribArray(0);
 
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)(3 * sizeof(float)));
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
+
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)(6 * sizeof(float)));
+    glEnableVertexAttribArray(2);
 }
 
 void BronksGL::Triangle::draw() const

@@ -11,7 +11,6 @@ public:
     void draw() const;
 
 private:
-    float vertices[18];
     unsigned vao, vbo;
 };
 

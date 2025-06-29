@@ -44,6 +44,10 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     glClearColor(background_color.x, background_color.y, background_color.z, background_color.w);
 
     program = new Program(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag",GL_FRAGMENT_SHADER));
+    program->use();
+
+    glUniform1i(glGetUniformLocation(program->get_id(), "tex1"), 0);
+    glUniform1i(glGetUniformLocation(program->get_id(), "tex2"), 1);
 }
 
 BronksGL::Window::~Window()
