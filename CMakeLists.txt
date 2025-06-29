@@ -17,6 +17,7 @@ find_package(OpenGL REQUIRED)
 
 add_subdirectory(external/glad)
 add_subdirectory(external/glm)
+add_subdirectory(external/stb_image)
 
 set(SOURCES
     src/window.cpp
@@ -31,6 +32,7 @@ set(ALL_LIBS
     glfw
     glad
     glm
+    stb_image
 )
 
 add_library(bronksgl STATIC ${SOURCES})
