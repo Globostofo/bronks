@@ -1,6 +1,9 @@
 #include "bronks/window.h"
 
 #include "bronks/shader.h"
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 #include <iostream>
 
 BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const glm::dvec4 &background_color)
@@ -43,11 +46,24 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     // Background color
     glClearColor(background_color.x, background_color.y, background_color.z, background_color.w);
 
-    program = new Program(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag",GL_FRAGMENT_SHADER));
+    program = new Program(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag", GL_FRAGMENT_SHADER));
     program->use();
 
     glUniform1i(glGetUniformLocation(program->get_id(), "tex1"), 0);
     glUniform1i(glGetUniformLocation(program->get_id(), "tex2"), 1);
+
+    glUniformMatrix4fv(glGetUniformLocation(program->get_id(), "transform"), 1, GL_FALSE,
+        glm::value_ptr(
+            glm::scale(
+                glm::rotate(
+                    glm::mat4(1.0f),
+                    glm::radians(180.0f),
+                    glm::vec3(0.0f, 0.0f, 1.0f)
+                ),
+                glm::vec3(2.0f, 0.5f, 1.0f)
+            )
+        )
+    );
 }
 
 BronksGL::Window::~Window()
