@@ -51,19 +51,6 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
 
     glUniform1i(glGetUniformLocation(program->get_id(), "tex1"), 0);
     glUniform1i(glGetUniformLocation(program->get_id(), "tex2"), 1);
-
-    glUniformMatrix4fv(glGetUniformLocation(program->get_id(), "transform"), 1, GL_FALSE,
-        glm::value_ptr(
-            glm::scale(
-                glm::rotate(
-                    glm::mat4(1.0f),
-                    glm::radians(180.0f),
-                    glm::vec3(0.0f, 0.0f, 1.0f)
-                ),
-                glm::vec3(2.0f, 0.5f, 1.0f)
-            )
-        )
-    );
 }
 
 BronksGL::Window::~Window()
@@ -87,6 +74,19 @@ void BronksGL::Window::render() const
 
     // Use our shaders
     program->use();
+
+    glUniformMatrix4fv(glGetUniformLocation(program->get_id(), "transform"), 1, GL_FALSE,
+        glm::value_ptr(
+            glm::scale(
+                glm::rotate(
+                    glm::mat4(1.0f),
+                    (float) glfwGetTime(),
+                    glm::vec3(0.0f, 0.0f, 1.0f)
+                ),
+                glm::vec3(2.0f, 0.5f, 1.0f)
+            )
+        )
+    );
 }
 
 void BronksGL::Window::framebuffer_size_callback(GLFWwindow *window, int width, int height)
