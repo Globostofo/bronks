@@ -1,6 +1,8 @@
 #pragma once
 
+#include "bronks/program.h"
 #include "bronks/texture.h"
+#include <glm/glm.hpp>
 
 namespace BronksGL
 {
@@ -8,12 +10,13 @@ namespace BronksGL
 class Rectangle
 {
 public:
-    Rectangle(const Texture &texture1, const Texture &texture2);
+    Rectangle(const glm::vec3 &position, const glm::vec3 &rotation, const glm::vec3 &scale, const Texture &texture1, const Texture &texture2);
 
-    void draw() const;
+    void draw(const Program &program) const;
 
 private:
     unsigned vao, ebo, vbo;
+    glm::vec3 position, rotation, scale;
     const Texture *texture1, *texture2;
 };
 

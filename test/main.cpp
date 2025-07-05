@@ -1,21 +1,47 @@
-#include "bronks/rectangle.h"
-#include "bronks/texture.h"
-#include "bronks/triangle.h"
 #include "bronks/cube.h"
+#include "bronks/program.h"
+#include "bronks/rectangle.h"
+#include "bronks/shader.h"
+#include "bronks/texture.h"
 #include "bronks/window.h"
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include <vector>
+
+using namespace BronksGL;
 
 int main()
 {
-    BronksGL::Window window("My window");
-    BronksGL::Triangle triangle;
-    BronksGL::Rectangle rectangle(BronksGL::Texture("res/textures/awesomeface.png", GL_RGBA), BronksGL::Texture("res/textures/container.jpg", GL_RGB));
-    BronksGL::Cube cube(BronksGL::Texture("res/textures/awesomeface.png", GL_RGBA), BronksGL::Texture("res/textures/wall.jpg", GL_RGB));
+    const glm::ivec2 WINDOW_SIZE = { 800, 800 };
+
+    Window window("My window", WINDOW_SIZE);
+    Program program(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag", GL_FRAGMENT_SHADER));
+
+    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    glEnable(GL_DEPTH_TEST);
+
+    Texture t1("res/textures/awesomeface.png", GL_RGBA, GL_TEXTURE0), t2("res/textures/container.jpg", GL_RGB, GL_TEXTURE1);
+    program.use();
+    program.set_uniform("tex1", 0);
+    program.set_uniform("tex2", 1);
+
+    Rectangle rectangle(glm::vec3(2.0f, 0.0f, -2.0f), glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(2.0f, 2.0f, 0.0f), t1, t2);
+    const std::vector<Cube> cubes{
+        Cube(glm::vec3(0.0f, 0.0f, -1.0f), glm::vec3(0.1f, 0.7f, -0.9f), glm::vec3(1.0f, 1.0f, 1.0f), t1, t2),
+        Cube(glm::vec3(-3.0f, 3.0f, -10.0f), glm::vec3(0.5f, -0.5f, 0.5f), glm::vec3(1.0f, 1.0f, 1.0f), t1, t2),
+    };
 
     while (!window.should_close())
     {
-        // triangle.draw();
-        // rectangle.draw();
-        cube.draw();
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        program.use();
+        program.set_uniform("view", glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
+        program.set_uniform("projection", glm::perspective(glm::radians(45.0f), (float)WINDOW_SIZE.x / WINDOW_SIZE.y, 0.1f, 100.0f));
+
+        rectangle.draw(program);
+        for (const Cube cube : cubes)
+            cube.draw(program);
         window.render();
     }
 

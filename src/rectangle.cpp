@@ -1,21 +1,25 @@
 #include "bronks/rectangle.h"
 
 #include <glad/glad.h>
+#include <glm/gtc/matrix_transform.hpp>
 
-BronksGL::Rectangle::Rectangle(const Texture &texture1, const Texture &texture2)
+BronksGL::Rectangle::Rectangle(const glm::vec3 &position, const glm::vec3 &rotation, const glm::vec3 &scale, const Texture &texture1, const Texture &texture2)
 {
+    this->position = position;
+    this->rotation = rotation;
+    this->scale = scale;
     this->texture1 = &texture1;
     this->texture2 = &texture2;
 
     const float vertices[] = {
-        -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,
-        0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
         -0.5f, -0.5f, 0.0f, 0.0f, 0.0f,
-        0.5f, -0.5f, 0.0f, 1.0f, 1.0f
+        0.5f, 0.5f, 0.0f, 1.0f, 1.0f,
+        0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
+        -0.5f, 0.5f, 0.0f, 0.0f, 1.0f
     };
     const unsigned indexes[] = {
         0, 1, 2,
-        1, 2, 3
+        0, 1, 3,
     };
 
     // Generate 1 buffer, put the resulting identifier in vertexbuffer
@@ -33,26 +37,18 @@ BronksGL::Rectangle::Rectangle(const Texture &texture1, const Texture &texture2)
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indexes), indexes, GL_STATIC_DRAW);
 
-    glVertexAttribPointer(
-        0,                 // attribute 0. No particular reason for 0, but must match the layout in the shader.
-        3,                 // size
-        GL_FLOAT,          // type
-        GL_FALSE,          // normalized?
-        5 * sizeof(float), // stride
-        (void *)0          // array buffer offset
-    );
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)0);
     glEnableVertexAttribArray(0);
 
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)(3 * sizeof(float)));
+    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
 }
 
-void BronksGL::Rectangle::draw() const
+void BronksGL::Rectangle::draw(const Program &program) const
 {
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, texture1->get_id());
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, texture2->get_id());
+    program.set_uniform("model", glm::scale(glm::rotate(glm::translate(glm::mat4(1.0f), position), 2.0f, rotation), scale));
+    texture1->bind();
+    texture2->bind();
     glBindVertexArray(vao);
     // Draw the rectangle !
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);

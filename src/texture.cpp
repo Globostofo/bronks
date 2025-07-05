@@ -4,8 +4,10 @@
 #include <stb_image.h>
 #include <stdexcept>
 
-BronksGL::Texture::Texture(const std::string &image_path, const unsigned short format)
+BronksGL::Texture::Texture(const std::string &image_path, const unsigned short format, const unsigned short unit)
 {
+    this->unit = unit;
+
     int width, height, channels;
     stbi_set_flip_vertically_on_load(true);
     unsigned char *img = stbi_load(image_path.c_str(), &width, &height, &channels, 0);
@@ -24,6 +26,12 @@ BronksGL::Texture::Texture(const std::string &image_path, const unsigned short f
     glGenerateMipmap(GL_TEXTURE_2D);
 
     stbi_image_free(img);
+}
+
+void BronksGL::Texture::bind() const
+{
+    glActiveTexture(unit);
+    glBindTexture(GL_TEXTURE_2D, id);
 }
 
 unsigned BronksGL::Texture::get_id() const
