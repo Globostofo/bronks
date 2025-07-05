@@ -46,6 +46,8 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size, const 
     // Background color
     glClearColor(background_color.x, background_color.y, background_color.z, background_color.w);
 
+    glEnable(GL_DEPTH_TEST);
+
     program = new Program(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag", GL_FRAGMENT_SHADER));
     program->use();
 

@@ -25,6 +25,7 @@ set(SOURCES
     src/program.cpp
     src/triangle.cpp
     src/rectangle.cpp
+    src/cube.cpp
     src/texture.cpp
 )
 

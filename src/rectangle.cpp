@@ -2,21 +2,20 @@
 
 #include <glad/glad.h>
 
-const unsigned BronksGL::Rectangle::INDEXES[] = {
-    0, 1, 2,
-    1, 2, 3
-};
-
 BronksGL::Rectangle::Rectangle(const Texture &texture1, const Texture &texture2)
 {
     this->texture1 = &texture1;
     this->texture2 = &texture2;
 
-    float vertices[] = {
-        -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f,
-        0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f,
-        -0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
-        0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f
+    const float vertices[] = {
+        -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,
+        0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
+        -0.5f, -0.5f, 0.0f, 0.0f, 0.0f,
+        0.5f, -0.5f, 0.0f, 1.0f, 1.0f
+    };
+    const unsigned indexes[] = {
+        0, 1, 2,
+        1, 2, 3
     };
 
     // Generate 1 buffer, put the resulting identifier in vertexbuffer
@@ -32,23 +31,20 @@ BronksGL::Rectangle::Rectangle(const Texture &texture1, const Texture &texture2)
     glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(INDEXES), INDEXES, GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indexes), indexes, GL_STATIC_DRAW);
 
     glVertexAttribPointer(
         0,                 // attribute 0. No particular reason for 0, but must match the layout in the shader.
         3,                 // size
         GL_FLOAT,          // type
         GL_FALSE,          // normalized?
-        8 * sizeof(float), // stride
+        5 * sizeof(float), // stride
         (void *)0          // array buffer offset
     );
     glEnableVertexAttribArray(0);
 
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)(3 * sizeof(float)));
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
-
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)(6 * sizeof(float)));
-    glEnableVertexAttribArray(2);
 }
 
 void BronksGL::Rectangle::draw() const

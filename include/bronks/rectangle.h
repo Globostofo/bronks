@@ -13,8 +13,6 @@ public:
     void draw() const;
 
 private:
-    static const unsigned INDEXES[6];
-
     unsigned vao, ebo, vbo;
     const Texture *texture1, *texture2;
 };
