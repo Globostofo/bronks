@@ -10,7 +10,7 @@
 
 using namespace BronksGL;
 
-void processInput(const Window &window, Camera &camera)
+void processInput(const Window &window, Camera &camera, const float delta_time)
 {
     glm::vec3 input_dir(0.0f, 0.0f, 0.0f);
 
@@ -30,7 +30,7 @@ void processInput(const Window &window, Camera &camera)
         input_dir += glm::normalize(glm::cross(camera.getDirection(), glm::cross(glm::vec3(0.0f, 1.0f, 0.0f), camera.getDirection())));
 
     if (glm::length(input_dir))
-        camera.setPosition(camera.getPosition() + glm::normalize(input_dir) * 0.1f);
+        camera.setPosition(camera.getPosition() + glm::normalize(input_dir) * delta_time * 5.0f);
 }
 
 int main()
@@ -57,9 +57,15 @@ int main()
     Camera camera;
     camera.setAspectRatio((float)WINDOW_SIZE.x / WINDOW_SIZE.y);
 
+    float last_time = 0.0f, current_time, delta_time;
+
     while (!window.should_close())
     {
-        processInput(window, camera);
+        current_time = glfwGetTime();
+        delta_time = current_time - last_time;
+        last_time = current_time;
+
+        processInput(window, camera, delta_time);
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         program.use();
