@@ -1,3 +1,4 @@
+#include "bronks/camera.h"
 #include "bronks/cube.h"
 #include "bronks/program.h"
 #include "bronks/rectangle.h"
@@ -5,8 +6,6 @@
 #include "bronks/texture.h"
 #include "bronks/window.h"
 #include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
 #include <vector>
 
 using namespace BronksGL;
@@ -32,12 +31,16 @@ int main()
         Cube(glm::vec3(-3.0f, 3.0f, -10.0f), glm::vec3(0.5f, -0.5f, 0.5f), glm::vec3(1.0f, 1.0f, 1.0f), t1, t2),
     };
 
+    Camera camera;
+    camera.setAspectRatio((float)WINDOW_SIZE.x / WINDOW_SIZE.y);
+
     while (!window.should_close())
     {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         program.use();
-        program.set_uniform("view", glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
-        program.set_uniform("projection", glm::perspective(glm::radians(45.0f), (float)WINDOW_SIZE.x / WINDOW_SIZE.y, 0.1f, 100.0f));
+        camera.setPosition(20.0f * glm::vec3(glm::cos(glfwGetTime()), 0.0f, glm::sin(glfwGetTime())));
+        program.set_uniform("view", camera.generateViewMatrix());
+        program.set_uniform("projection", camera.generateProjectionMatrix());
 
         rectangle.draw(program);
         for (const Cube cube : cubes)

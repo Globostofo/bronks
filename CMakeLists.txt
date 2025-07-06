@@ -26,6 +26,7 @@ set(SOURCES
     src/rectangle.cpp
     src/cube.cpp
     src/texture.cpp
+    src/camera.cpp
 )
 
 set(ALL_LIBS
