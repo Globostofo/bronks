@@ -10,6 +10,29 @@
 
 using namespace BronksGL;
 
+void processInput(const Window &window, Camera &camera)
+{
+    glm::vec3 input_dir(0.0f, 0.0f, 0.0f);
+
+    if (glfwGetKey(window.get_native_window(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
+        glfwSetWindowShouldClose(window.get_native_window(), true);
+    if (glfwGetKey(window.get_native_window(), GLFW_KEY_W) == GLFW_PRESS)
+        input_dir += glm::normalize(camera.getDirection());
+    if (glfwGetKey(window.get_native_window(), GLFW_KEY_S) == GLFW_PRESS)
+        input_dir -= glm::normalize(camera.getDirection());
+    if (glfwGetKey(window.get_native_window(), GLFW_KEY_A) == GLFW_PRESS)
+        input_dir += glm::normalize(glm::cross(glm::vec3(0.0f, 1.0f, 0.0f), camera.getDirection()));
+    if (glfwGetKey(window.get_native_window(), GLFW_KEY_D) == GLFW_PRESS)
+        input_dir -= glm::normalize(glm::cross(glm::vec3(0.0f, 1.0f, 0.0f), camera.getDirection()));
+    if (glfwGetKey(window.get_native_window(), GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
+        input_dir -= glm::normalize(glm::cross(camera.getDirection(), glm::cross(glm::vec3(0.0f, 1.0f, 0.0f), camera.getDirection())));
+    if (glfwGetKey(window.get_native_window(), GLFW_KEY_SPACE) == GLFW_PRESS)
+        input_dir += glm::normalize(glm::cross(camera.getDirection(), glm::cross(glm::vec3(0.0f, 1.0f, 0.0f), camera.getDirection())));
+
+    if (glm::length(input_dir))
+        camera.setPosition(camera.getPosition() + glm::normalize(input_dir) * 0.1f);
+}
+
 int main()
 {
     const glm::ivec2 WINDOW_SIZE = { 800, 800 };
@@ -36,9 +59,11 @@ int main()
 
     while (!window.should_close())
     {
+        processInput(window, camera);
+
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         program.use();
-        camera.setPosition(20.0f * glm::vec3(glm::cos(glfwGetTime()), 0.0f, glm::sin(glfwGetTime())));
+
         program.set_uniform("view", camera.generateViewMatrix());
         program.set_uniform("projection", camera.generateProjectionMatrix());
 

@@ -17,6 +17,7 @@ public:
     Window(const std::string &name, const glm::ivec2 &size = glm::ivec2(800, 600));
     ~Window();
 
+    GLFWwindow *get_native_window() const;
     bool should_close() const;
     void render() const;
 

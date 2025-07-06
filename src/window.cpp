@@ -46,6 +46,11 @@ BronksGL::Window::~Window()
     glfwTerminate();
 }
 
+GLFWwindow *BronksGL::Window::get_native_window() const
+{
+    return glfw_window;
+}
+
 bool BronksGL::Window::should_close() const
 {
     return glfwWindowShouldClose(glfw_window);
