@@ -46,6 +46,11 @@ void mouse_callback(GLFWwindow* window, double x, double y)
     last_y = y;
 }
 
+void scroll_callback(GLFWwindow* window, double x, double y)
+{
+    camera.setFov(glm::clamp(camera.getFov() + (float) y, 1.0f, 90.0f));
+}
+
 int main()
 {
     const glm::ivec2 WINDOW_SIZE = { 800, 800 };
@@ -57,6 +62,7 @@ int main()
     glEnable(GL_DEPTH_TEST);
     glfwSetInputMode(window.get_native_window(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwSetCursorPosCallback(window.get_native_window(), mouse_callback);
+    glfwSetScrollCallback(window.get_native_window(), scroll_callback);
 
     Texture t1("res/textures/awesomeface.png", GL_RGBA, GL_TEXTURE0), t2("res/textures/container.jpg", GL_RGB, GL_TEXTURE1);
     program.use();
