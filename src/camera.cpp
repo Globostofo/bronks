@@ -7,9 +7,16 @@ glm::vec3 BronksGL::Camera::getPosition()
     return position;
 }
 
-glm::vec3 BronksGL::Camera::getDirection()
+glm::vec3 BronksGL::Camera::getRotation()
 {
-    return direction;
+    return rotation;
+}
+
+glm::vec3 BronksGL::Camera::computeDirection()
+{
+    return glm::normalize(glm::vec3(glm::cos(rotation.y) * glm::cos(rotation.x),
+                                    glm::sin(rotation.x),
+                                    glm::sin(rotation.y) * glm::cos(rotation.x)));
 }
 
 float BronksGL::Camera::getFov()
@@ -37,9 +44,9 @@ void BronksGL::Camera::setPosition(const glm::vec3 &position)
     this->position = position;
 }
 
-void BronksGL::Camera::setDirection(const glm::vec3 &direction)
+void BronksGL::Camera::setRotation(const glm::vec3 &rotation)
 {
-    this->direction = direction;
+    this->rotation = rotation;
 }
 
 void BronksGL::Camera::setFov(const float fov)
@@ -64,7 +71,7 @@ void BronksGL::Camera::setFarPlane(const float far_plane)
 
 glm::mat4 BronksGL::Camera::generateViewMatrix()
 {
-    return glm::lookAt(position, position+direction, glm::vec3(0.0f, 1.0f, 0.0f));
+    return glm::lookAt(position, position + computeDirection(), glm::vec3(0.0f, 1.0f, 0.0f));
 }
 
 glm::mat4 BronksGL::Camera::generateProjectionMatrix()
