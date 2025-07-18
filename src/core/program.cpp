@@ -1,4 +1,4 @@
-#include "bronks/program.h"
+#include "bronks/core/program.h"
 
 #include <glad/glad.h>
 #include <glm/gtc/type_ptr.hpp>

@@ -1,19 +1,12 @@
-#include "bronks/camera.h"
+#include "bronks/component/camera.h"
 
+#include "bronks/component/node.h"
+#include "bronks/core/object.h"
 #include <glm/gtc/matrix_transform.hpp>
-
-glm::vec3 BronksGL::Camera::getPosition()
-{
-    return position;
-}
-
-glm::vec3 BronksGL::Camera::getRotation()
-{
-    return rotation;
-}
 
 glm::vec3 BronksGL::Camera::computeDirection()
 {
+    glm::vec3 rotation = getObject().getNode().getRotation();
     return glm::normalize(glm::vec3(glm::cos(rotation.y) * glm::cos(rotation.x),
                                     glm::sin(rotation.x),
                                     glm::sin(rotation.y) * glm::cos(rotation.x)));
@@ -39,16 +32,6 @@ float BronksGL::Camera::getFarPlane()
     return far_plane;
 }
 
-void BronksGL::Camera::setPosition(const glm::vec3 &position)
-{
-    this->position = position;
-}
-
-void BronksGL::Camera::setRotation(const glm::vec3 &rotation)
-{
-    this->rotation = rotation;
-}
-
 void BronksGL::Camera::setFov(const float fov)
 {
     this->fov = fov;
@@ -71,6 +54,7 @@ void BronksGL::Camera::setFarPlane(const float far_plane)
 
 glm::mat4 BronksGL::Camera::generateViewMatrix()
 {
+    glm::vec3 position = getObject().getNode().getPosition();
     return glm::lookAt(position, position + computeDirection(), glm::vec3(0.0f, 1.0f, 0.0f));
 }
 

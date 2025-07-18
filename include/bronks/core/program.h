@@ -1,6 +1,6 @@
 #pragma once
 
-#include "shader.h"
+#include "bronks/core/shader.h"
 #include <glm/glm.hpp>
 
 namespace BronksGL

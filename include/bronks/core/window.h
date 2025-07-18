@@ -2,7 +2,7 @@
 
 #include <glad/glad.h>
 
-#include "bronks/program.h"
+#include "bronks/core/program.h"
 #include <GLFW/glfw3.h>
 #include <glm/vec2.hpp>
 #include <glm/vec4.hpp>

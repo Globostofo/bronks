@@ -1,4 +1,4 @@
-#include "bronks/shader.h"
+#include "bronks/core/shader.h"
 
 #include <fstream>
 #include <glad/glad.h>

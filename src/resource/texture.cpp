@@ -1,4 +1,4 @@
-#include "bronks/texture.h"
+#include "bronks/resource/texture.h"
 
 #include <glad/glad.h>
 #include <stb_image.h>

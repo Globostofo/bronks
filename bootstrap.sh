@@ -19,5 +19,7 @@ echo "Build directory   : $BUILDDIR"
 mkdir -p $BUILDDIR
 cd $BUILDDIR
 
-$CMAKE_BINARY -G "$MAKEFILES_TYPE" . \
+$CMAKE_BINARY \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -G "$MAKEFILES_TYPE" . \
     $SOURCEDIR && echo "$MESSAGE"

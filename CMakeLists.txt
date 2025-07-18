@@ -20,13 +20,19 @@ add_subdirectory(external/glm)
 add_subdirectory(external/stb_image)
 
 set(SOURCES
-    src/window.cpp
-    src/shader.cpp
-    src/program.cpp
-    src/rectangle.cpp
-    src/cube.cpp
-    src/texture.cpp
-    src/camera.cpp
+    src/core/scene.cpp
+    src/core/window.cpp
+    src/core/program.cpp
+    src/core/shader.cpp
+    src/core/object.cpp
+    src/core/component.cpp
+    
+    src/component/node.cpp
+    src/component/camera.cpp
+    src/component/meshrenderer.cpp
+
+    src/resource/mesh.cpp
+    src/resource/texture.cpp
 )
 
 set(ALL_LIBS
