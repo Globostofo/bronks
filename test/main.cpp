@@ -6,28 +6,12 @@
 #include "bronks/input/inputmanager.h"
 #include "bronks/resource/mesh.h"
 #include "bronks/resource/texture.h"
+#include "freecamera.h"
 #include <glm/glm.hpp>
-#include <vector>
 
 using namespace BronksGL;
 
 Scene scene;
-Camera camera;
-glm::vec2 last_position;
-
-void mouse_callback(glm::vec2 position)
-{
-    glm::vec2 delta_position = position - last_position;
-    glm::vec3 target_rotation = camera.getObject().getNode().getRotation() + glm::vec3(-delta_position.y, delta_position.x, 0.0f) * scene.delta_time * 0.05f;
-    target_rotation.x = glm::clamp(target_rotation.x, -1.57f, 1.57f);
-    camera.getObject().getNode().setRotation(target_rotation);
-    last_position = position;
-}
-
-void scroll_callback(glm::vec2 value)
-{
-    camera.setFov(glm::clamp(camera.getFov() - (float) value.y, 1.0f, 90.0f));
-}
 
 int main()
 {
@@ -55,16 +39,25 @@ int main()
     cube2.addComponent(mr3);
 
     Object cameraObj(scene);
+    Camera camera;
     camera.setAspectRatio((float)WINDOW_SIZE.x / WINDOW_SIZE.y);
     cameraObj.addComponent(camera);
+    FreeCamera camera_script;
+    cameraObj.addComponent<Script>(camera_script);
     scene.setActiveCamera(camera);
 
     glfwSetInputMode(scene.window->get_native_window(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
     InputManager input_manager(*scene.window);
     input_manager.register_key_callback(GLFW_KEY_ESCAPE, [](int){ glfwSetWindowShouldClose(scene.window->get_native_window(), true); });
-    input_manager.register_cursor_pos_callback(mouse_callback);
-    input_manager.register_scroll_callback(scroll_callback);
+    input_manager.register_key_callback(GLFW_KEY_W, [&camera_script](int a){ camera_script.forward_callback(a); });
+    input_manager.register_key_callback(GLFW_KEY_S, [&camera_script](int a){ camera_script.backward_callback(a); });
+    input_manager.register_key_callback(GLFW_KEY_A, [&camera_script](int a){ camera_script.left_callback(a); });
+    input_manager.register_key_callback(GLFW_KEY_D, [&camera_script](int a){ camera_script.right_callback(a); });
+    input_manager.register_key_callback(GLFW_KEY_SPACE, [&camera_script](int a){ camera_script.up_callback(a); });
+    input_manager.register_key_callback(GLFW_KEY_LEFT_SHIFT, [&camera_script](int a){ camera_script.down_callback(a); });
+    input_manager.register_cursor_pos_callback([&camera_script](glm::vec2 p) { camera_script.mouse_callback(p); });
+    input_manager.register_scroll_callback([&camera_script](glm::vec2 v) { camera_script.scroll_callback(v); });
 
     scene.run();
     return 0;

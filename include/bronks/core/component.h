@@ -8,6 +8,8 @@ class Object;
 class Component
 {
 public:
+    virtual ~Component() = default;
+
     Object &getObject() const;
     void setObject(Object &object);
 

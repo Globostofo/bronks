@@ -1,10 +1,11 @@
 #pragma once
 
 #include "bronks/core/scene.h"
+#include <stdexcept>
+#include <string>
 #include <typeindex>
 #include <unordered_map>
 #include <vector>
-#include <stdexcept>
 
 namespace BronksGL
 {
@@ -23,8 +24,8 @@ public:
     {
         auto it = components.find(typeid(T));
         if (it != components.end())
-            return static_cast<T>(*it->second);
-        throw std::runtime_error("Object has no component of type", typeid(T).name());
+            return *(T*) it->second;
+        throw std::runtime_error(std::string("Object has no component of type ") + typeid(T).name());
     }
 
     template<typename T> void addComponent(T &component)
@@ -33,7 +34,6 @@ public:
         component.setObject(*this);
         scene->registerComponent(component);
     }
-
 
 private:
     Scene *scene;

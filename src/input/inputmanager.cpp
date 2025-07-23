@@ -5,27 +5,27 @@ BronksGL::InputManager::InputManager(Window &window)
     glfwSetWindowUserPointer(window.get_native_window(), this);
     
     glfwSetKeyCallback(window.get_native_window(), [](GLFWwindow *window, int key, int, int action, int) {
-        InputManager *m = static_cast<InputManager*>(glfwGetWindowUserPointer(window));
+        InputManager *m = (InputManager*) (glfwGetWindowUserPointer(window));
         std::unordered_map<int, std::function<void(int)>>::iterator it = m->key_callbacks.find(key);
         if (it != m->key_callbacks.end())
             it->second(action);
     });
 
     glfwSetMouseButtonCallback(window.get_native_window(), [](GLFWwindow *window, int button, int action, int) {
-        InputManager *m = static_cast<InputManager*>(glfwGetWindowUserPointer(window));
+        InputManager *m = (InputManager*) glfwGetWindowUserPointer(window);
         std::unordered_map<int, std::function<void(int)>>::iterator it = m->click_callbacks.find(button);
         if (it != m->click_callbacks.end())
             it->second(action);
     });
 
     glfwSetCursorPosCallback(window.get_native_window(), [](GLFWwindow *window, double x, double y) {
-        InputManager *m = static_cast<InputManager*>(glfwGetWindowUserPointer(window));
+        InputManager *m = (InputManager*) (glfwGetWindowUserPointer(window));
         if (m->cursor_pos_callback)
             m->cursor_pos_callback({x, y});
     });
 
     glfwSetScrollCallback(window.get_native_window(), [](GLFWwindow *window, double x, double y) {
-        InputManager *m = static_cast<InputManager*>(glfwGetWindowUserPointer(window));
+        InputManager *m = (InputManager*) (glfwGetWindowUserPointer(window));
         if (m->scroll_callback)
             m->scroll_callback({x, y});
     });

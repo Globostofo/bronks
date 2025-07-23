@@ -18,7 +18,6 @@ public:
     Scene();
 
     void run();
-    void processInput();
     void update();
     void render();
 
@@ -29,9 +28,9 @@ public:
         components_registry[typeid(T)].push_back(&component);
     }
 
-    template<typename T> std::vector<T*> getComponents()
+    template<typename T> std::vector<Component*> getComponents()
     {
-        return reinterpret_cast<std::vector<T*>&>(components_registry[std::type_index(typeid(T))]);
+        return components_registry[typeid(T)];
     }
 
     float delta_time;
