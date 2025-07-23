@@ -39,8 +39,6 @@ void BronksGL::Scene::processInput()
 {
     glm::vec3 input_dir(0.0f, 0.0f, 0.0f), h_direction = glm::normalize(active_camera->computeDirection() * glm::vec3(1.0f, 0.0f, 1.0f));
 
-    if (glfwGetKey(window->get_native_window(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
-        glfwSetWindowShouldClose(window->get_native_window(), true);
     if (glfwGetKey(window->get_native_window(), GLFW_KEY_W) == GLFW_PRESS)
         input_dir += h_direction;
     if (glfwGetKey(window->get_native_window(), GLFW_KEY_S) == GLFW_PRESS)

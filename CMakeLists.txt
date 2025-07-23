@@ -31,6 +31,8 @@ set(SOURCES
     src/component/camera.cpp
     src/component/meshrenderer.cpp
 
+    src/input/inputmanager.cpp
+
     src/resource/mesh.cpp
     src/resource/texture.cpp
 )

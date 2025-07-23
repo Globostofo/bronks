@@ -3,6 +3,7 @@
 #include "bronks/component/node.h"
 #include "bronks/core/object.h"
 #include "bronks/core/scene.h"
+#include "bronks/input/inputmanager.h"
 #include "bronks/resource/mesh.h"
 #include "bronks/resource/texture.h"
 #include <glm/glm.hpp>
@@ -12,21 +13,20 @@ using namespace BronksGL;
 
 Scene scene;
 Camera camera;
-float delta_time = 0, last_x = 0, last_y = 0;
+glm::vec2 last_position;
 
-void mouse_callback(GLFWwindow* window, double x, double y)
+void mouse_callback(glm::vec2 position)
 {
-    float delta_x = x - last_x, delta_y = y - last_y;
-    glm::vec3 target_rotation = camera.getObject().getNode().getRotation() + glm::vec3(-delta_y, delta_x, 0.0f) * scene.delta_time * 0.05f;
+    glm::vec2 delta_position = position - last_position;
+    glm::vec3 target_rotation = camera.getObject().getNode().getRotation() + glm::vec3(-delta_position.y, delta_position.x, 0.0f) * scene.delta_time * 0.05f;
     target_rotation.x = glm::clamp(target_rotation.x, -1.57f, 1.57f);
     camera.getObject().getNode().setRotation(target_rotation);
-    last_x = x;
-    last_y = y;
+    last_position = position;
 }
 
-void scroll_callback(GLFWwindow* window, double x, double y)
+void scroll_callback(glm::vec2 value)
 {
-    camera.setFov(glm::clamp(camera.getFov() - (float) y, 1.0f, 90.0f));
+    camera.setFov(glm::clamp(camera.getFov() - (float) value.y, 1.0f, 90.0f));
 }
 
 int main()
@@ -60,8 +60,11 @@ int main()
     scene.setActiveCamera(camera);
 
     glfwSetInputMode(scene.window->get_native_window(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-    glfwSetCursorPosCallback(scene.window->get_native_window(), mouse_callback);
-    glfwSetScrollCallback(scene.window->get_native_window(), scroll_callback);
+
+    InputManager input_manager(*scene.window);
+    input_manager.register_key_callback(GLFW_KEY_ESCAPE, [](int){ glfwSetWindowShouldClose(scene.window->get_native_window(), true); });
+    input_manager.register_cursor_pos_callback(mouse_callback);
+    input_manager.register_scroll_callback(scroll_callback);
 
     scene.run();
     return 0;
