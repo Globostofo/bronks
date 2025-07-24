@@ -1,6 +1,6 @@
 #include "bronks/core/window.h"
 
-#include "bronks/core/shader.h"
+#include "bronks/resource/shader.h"
 #include <iostream>
 
 BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size)

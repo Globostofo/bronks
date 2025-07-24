@@ -23,7 +23,6 @@ set(SOURCES
     src/core/scene.cpp
     src/core/window.cpp
     src/core/program.cpp
-    src/core/shader.cpp
     src/core/object.cpp
     src/core/component.cpp
     
@@ -33,6 +32,7 @@ set(SOURCES
 
     src/input/inputmanager.cpp
 
+    src/resource/shader.cpp
     src/resource/mesh.cpp
     src/resource/texture.cpp
 )

@@ -5,7 +5,7 @@
 #include "bronks/component/node.h"
 #include "bronks/component/script.h"
 #include "bronks/core/object.h"
-#include "bronks/core/shader.h"
+#include "bronks/resource/shader.h"
 
 BronksGL::Scene::Scene()
 {
