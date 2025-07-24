@@ -3,6 +3,7 @@
 #include "bronks/core/component.h"
 #include "bronks/core/program.h"
 #include "bronks/core/window.h"
+#include "bronks/input/inputmanager.h"
 #include <typeindex>
 #include <unordered_map>
 #include <vector>
@@ -35,9 +36,10 @@ public:
 
     float delta_time;
     Window *window;
+    InputManager *input_manager;
+    Camera *active_camera = nullptr;
 private:
     Program *program;
-    Camera *active_camera = nullptr;
     std::unordered_map<std::type_index, std::vector<Component*>> components_registry;
 };
 

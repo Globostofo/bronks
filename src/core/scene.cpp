@@ -10,6 +10,9 @@
 BronksGL::Scene::Scene()
 {
     window = new Window("My window", {800, 600});
+    glfwSetWindowUserPointer(window->get_native_window(), this);
+    
+    input_manager = new InputManager(*window);
     program = new Program(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag", GL_FRAGMENT_SHADER));
 
     glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
@@ -18,6 +21,12 @@ BronksGL::Scene::Scene()
     program->use();
     program->set_uniform("tex1", 0);
     program->set_uniform("tex2", 1);
+
+    glfwSetFramebufferSizeCallback(window->get_native_window(), [](GLFWwindow *window, int width, int height) {
+        glViewport(0, 0, width, height);
+        Scene *scene = (Scene*) glfwGetWindowUserPointer(window);
+        scene->active_camera->setAspectRatio((float) width/height);
+    });
 }
 
 void BronksGL::Scene::run()
