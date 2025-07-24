@@ -16,8 +16,9 @@ Tiny C++ graphics library based on OpenGL, inspired by https://learnopengl.com/.
 ./bootstrap.sh
 cd build/
 make -j $(nproc)
-./main
 ```
+
+Test executables are in the directory `build/test/`.
 
 ## Run `cppcheck` on BronksGL
 

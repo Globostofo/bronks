@@ -21,5 +21,6 @@ cd $BUILDDIR
 
 $CMAKE_BINARY \
     -DCMAKE_BUILD_TYPE=Debug \
+    -DBUILD_TESTING=ON \
     -G "$MAKEFILES_TYPE" . \
     $SOURCEDIR && echo "$MESSAGE"
