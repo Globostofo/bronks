@@ -7,9 +7,9 @@
 #include "bronks/core/object.h"
 #include "bronks/resource/shader.h"
 
-BronksGL::Scene::Scene()
+BronksGL::Scene::Scene(const WindowConfig &config)
 {
-    window = new Window("My window", {800, 600});
+    window = new Window(config);
     glfwSetWindowUserPointer(window->getNativeWindow(), this);
     
     input_manager = new InputManager(*window);
@@ -67,5 +67,7 @@ void BronksGL::Scene::render()
 
 void BronksGL::Scene::setActiveCamera(Camera &camera)
 {
-    this->active_camera = &camera;
+    active_camera = &camera;
+    glm::ivec2 size = window->getSize();
+    active_camera->setAspectRatio((float) size.x/size.y);
 }

@@ -11,12 +11,10 @@
 
 using namespace BronksGL;
 
-Scene scene;
+Scene scene({ "Getting Started" });
 
 int main()
 {
-    const glm::ivec2 WINDOW_SIZE = { 800, 600 };
-    
     Texture t1("res/textures/awesomeface.png", GL_RGBA, GL_TEXTURE0), t2("res/textures/container.jpg", GL_RGB, GL_TEXTURE1);
 
     Object rect(scene);
@@ -40,7 +38,6 @@ int main()
 
     Object cameraObj(scene);
     Camera camera;
-    camera.setAspectRatio((float)WINDOW_SIZE.x / WINDOW_SIZE.y);
     cameraObj.addComponent(camera);
     FreeCamera camera_script;
     cameraObj.addComponent<Script>(camera_script);

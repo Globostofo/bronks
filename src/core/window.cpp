@@ -3,7 +3,7 @@
 #include "bronks/resource/shader.h"
 #include <stdexcept>
 
-BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size)
+BronksGL::Window::Window(const WindowConfig &config)
 {
     // Initialise GLFW
     if (!glfwInit())
@@ -16,7 +16,7 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size)
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);           // To make MacOS happy; should not be needed
 
     // Open a window and create its OpenGL context
-    glfw_window = glfwCreateWindow(size.x, size.y, name.c_str(), NULL, NULL);
+    glfw_window = glfwCreateWindow(config.size.x, config.size.y, config.title.c_str(), NULL, NULL);
     if (glfw_window == NULL)
     {
         glfwTerminate();
@@ -34,6 +34,7 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size)
 
 BronksGL::Window::~Window()
 {
+    glfwDestroyWindow(glfw_window);
     glfwTerminate();
 }
 
@@ -51,4 +52,11 @@ void BronksGL::Window::render() const
 {
     glfwSwapBuffers(glfw_window);
     glfwPollEvents();
+}
+
+glm::ivec2 BronksGL::Window::getSize() const
+{
+    int w, h;
+    glfwGetWindowSize(glfw_window, &w, &h);
+    return { w, h };
 }

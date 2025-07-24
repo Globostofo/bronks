@@ -16,7 +16,7 @@ class Camera;
 class Scene
 {
 public:
-    Scene();
+    Scene(const WindowConfig &config);
 
     void run();
     void update();
