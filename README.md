@@ -18,3 +18,24 @@ cd build/
 make -j $(nproc)
 ./main
 ```
+
+## Run `cppcheck` on BronksGL
+
+You first need ton install [cppcheck](https://www.cppcheck.com).
+
+For Debian :
+
+```sh
+apt install cppcheck
+```
+
+You can configure cppcheck by editing `.cppcheck` at project's root.
+
+Then go to `project/reports` and execute the bash script :
+
+```sh
+cd project/reports
+./cppcheck.sh
+```
+
+The report is generated in HTML format at `project/reports/report.cppcheck`

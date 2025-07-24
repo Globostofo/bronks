@@ -73,7 +73,7 @@ public:
     }
 
 private:
-    Camera *camera;
+    Camera *camera = nullptr;
     bool forward = false, backward = false, left = false, right = false, up = false, down = false;
-    glm::vec2 last_cursor_position = { 0, 0 }, current_cursor_position;
+    glm::vec2 last_cursor_position = { 0, 0 }, current_cursor_position = { 0, 0 };
 };

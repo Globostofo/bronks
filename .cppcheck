@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# --- Directories to exclude from Cppcheck static analysis.
+
+IGNORE_DIRS="-i ../../build/ "
+IGNORE_DIRS="-i ../../external/ "
+
+# --- Defines to use with static analysis.
+
+CPPCHECK_DEFINES="\
+-DQ_OS_LINUX \
+-DQ_OS_UNIX \
+-DQ_PROCESSOR_X86_64 \
+"
+
+CPPCHECK_OPTIONS="\
+--std=c++17 \
+--platform=unix64 \
+"
+
+# CPPCHECK_SUPPRESSIONS="\
+# --inline-suppr \
+# --suppress=missingIncludeSystem \
+# --suppress=missingInclude \
+# --suppress=variableScope \
+# --suppress=purgedConfiguration \
+# --suppress=toomanyconfigs \
+# --suppress=unreadVariable \
+# --suppress=unusedVariable \
+# --suppress=unusedStructMember \
+# --suppress=unusedPrivateFunction \
+# --suppress=unknownMacro \
+# --suppress=unmatchedSuppression:* \
+# --suppress=unassignedVariable \
+# --suppress=class_X_Y \
+# --suppress=ConfigurationNotChecked \
+# --suppress=useStlAlgorithm \
+# --suppress=cstyleCast \
+# --suppress=constVariablePointer \
+# --suppress=shadowFunction \
+# "

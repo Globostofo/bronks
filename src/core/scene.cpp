@@ -31,14 +31,14 @@ BronksGL::Scene::Scene()
 
 void BronksGL::Scene::run()
 {
-    float last_time = 0, current_time;
+    float last_time = 0;
 
     for (Component *script: getComponents<Script>())
         ((Script*) script)->onStart();
 
     while (!window->shouldClose())
     {
-        current_time = glfwGetTime();
+        float current_time = glfwGetTime();
         delta_time = current_time - last_time;
         last_time = current_time;
 
