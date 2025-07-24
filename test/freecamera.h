@@ -11,12 +11,12 @@ using namespace BronksGL;
 class FreeCamera : public Script
 {
 public:
-    void on_start() override
+    void onStart() override
     {
         camera = &getObject().getComponent<Camera>();
     }
 
-    void on_update(float delta_time) override
+    void onUpdate(float delta_time) override
     {
         // position
         glm::vec3 h_direction = glm::normalize(camera->computeDirection() * glm::vec3(1.0f, 0.0f, 1.0f));
@@ -32,42 +32,42 @@ public:
         last_cursor_position = current_cursor_position;
     }
 
-    void forward_callback(int action)
+    void forwardCallback(int action)
     {
         if (action != GLFW_REPEAT) forward = action;
     }
 
-    void backward_callback(int action)
+    void backwardCallback(int action)
     {
         if (action != GLFW_REPEAT) backward = action;
     }
 
-    void left_callback(int action)
+    void leftCallback(int action)
     {
         if (action != GLFW_REPEAT) left = action;
     }
 
-    void right_callback(int action)
+    void rightCallback(int action)
     {
         if (action != GLFW_REPEAT) right = action;
     }
 
-    void up_callback(int action)
+    void upCallback(int action)
     {
         if (action != GLFW_REPEAT) up = action;
     }
 
-    void down_callback(int action)
+    void downCallback(int action)
     {
         if (action != GLFW_REPEAT) down = action;
     }
     
-    void mouse_callback(glm::vec2 position)
+    void mouseCallback(glm::vec2 position)
     {
         current_cursor_position = position;
     }
     
-    void scroll_callback(glm::vec2 value)
+    void scrollCallback(glm::vec2 value)
     {
         camera->setFov(glm::clamp(camera->getFov() - (float) value.y, 1.0f, 90.0f));
     }

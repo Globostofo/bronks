@@ -1,16 +1,13 @@
 #include "bronks/core/window.h"
 
 #include "bronks/resource/shader.h"
-#include <iostream>
+#include <stdexcept>
 
 BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size)
 {
     // Initialise GLFW
     if (!glfwInit())
-    {
-        std::cerr << "Failed to initialize GLFW" << std::endl;
-        return;
-    }
+        throw std::runtime_error("Failed to initialize GLFW");
 
     glfwWindowHint(GLFW_SAMPLES, 4);               // 4x antialiasing
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4); // We want OpenGL 4.6
@@ -22,20 +19,14 @@ BronksGL::Window::Window(const std::string &name, const glm::ivec2 &size)
     glfw_window = glfwCreateWindow(size.x, size.y, name.c_str(), NULL, NULL);
     if (glfw_window == NULL)
     {
-        std::cerr << "Failed to open GLFW window." << std::endl;
         glfwTerminate();
-        return;
+        throw std::runtime_error("Failed to open GLFW window");
     }
     glfwMakeContextCurrent(glfw_window);
 
     // Initialize GLAD
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
-    {
-        std::cerr << "Failed to initialize GLAD" << std::endl;
-        return;
-    }
-
-    glfwSetFramebufferSizeCallback(glfw_window, framebuffer_size_callback);
+        throw std::runtime_error("Failed to initialize GLAD");
 
     // Ensure we can capture the escape key being pressed below
     glfwSetInputMode(glfw_window, GLFW_STICKY_KEYS, GL_TRUE);
@@ -46,12 +37,12 @@ BronksGL::Window::~Window()
     glfwTerminate();
 }
 
-GLFWwindow *BronksGL::Window::get_native_window() const
+GLFWwindow *BronksGL::Window::getNativeWindow() const
 {
     return glfw_window;
 }
 
-bool BronksGL::Window::should_close() const
+bool BronksGL::Window::shouldClose() const
 {
     return glfwWindowShouldClose(glfw_window);
 }
@@ -60,9 +51,4 @@ void BronksGL::Window::render() const
 {
     glfwSwapBuffers(glfw_window);
     glfwPollEvents();
-}
-
-void BronksGL::Window::framebuffer_size_callback(GLFWwindow *window, int width, int height)
-{
-    glViewport(0, 0, width, height);
 }

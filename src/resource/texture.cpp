@@ -34,7 +34,7 @@ void BronksGL::Texture::bind() const
     glBindTexture(GL_TEXTURE_2D, id);
 }
 
-unsigned BronksGL::Texture::get_id() const
+unsigned BronksGL::Texture::getId() const
 {
     return id;
 }

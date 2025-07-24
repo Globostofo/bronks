@@ -10,8 +10,8 @@ namespace BronksGL
 class Script : public Component
 {
 public:
-    virtual void on_start() {}
-    virtual void on_update(float delta_time) {}
+    virtual void onStart() {}
+    virtual void onUpdate(float delta_time) {}
     
 };
 

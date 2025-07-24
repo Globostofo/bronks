@@ -12,7 +12,7 @@ public:
 
     void bind() const;
 
-    unsigned get_id() const;
+    unsigned getId() const;
 
 private:
     unsigned id;

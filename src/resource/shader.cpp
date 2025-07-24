@@ -40,7 +40,7 @@ BronksGL::Shader::~Shader()
     glDeleteShader(id);
 }
 
-unsigned BronksGL::Shader::get_id() const
+unsigned BronksGL::Shader::getId() const
 {
     return id;
 }
