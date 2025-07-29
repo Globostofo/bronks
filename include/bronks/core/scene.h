@@ -16,7 +16,7 @@ class Camera;
 class Scene
 {
 public:
-    Scene(const WindowConfig &config);
+    Scene(const WindowConfig &config, const std::string &vertex_shader, const std::string &fragment_shader);
 
     void run();
     void update();

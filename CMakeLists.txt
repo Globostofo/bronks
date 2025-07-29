@@ -19,14 +19,15 @@ set(SOURCES
     src/core/object.cpp
     src/core/component.cpp
     
-    src/component/node.cpp
     src/component/camera.cpp
+    src/component/light.cpp
     src/component/meshrenderer.cpp
+    src/component/node.cpp
 
     src/input/inputmanager.cpp
 
-    src/resource/shader.cpp
     src/resource/mesh.cpp
+    src/resource/shader.cpp
     src/resource/texture.cpp
 )
 

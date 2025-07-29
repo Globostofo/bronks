@@ -13,3 +13,4 @@ macro (COMPILE_TEST target)
 endmacro()
 
 COMPILE_TEST(getting_started)
+COMPILE_TEST(lighting)
