@@ -19,7 +19,7 @@ int main()
     main_cube.addComponent(mr);
 
     Object light_obj(scene);
-    light_obj.getNode().setPosition({ 5.0f, 0.0f, 0.0f});
+    light_obj.getNode().setPosition({ 5.0f, 2.0f, 3.0f});
     light_obj.getNode().setScale({ 0.2f, 0.2f, 0.2f});
     MeshRenderer light_mr(&Mesh::cube(), { 1.0f, 1.0f, 1.0f }, nullptr, nullptr);
     light_obj.addComponent(light_mr);
