@@ -61,6 +61,7 @@ void BronksGL::Scene::render()
     program->use();
     program->setUniform("view", active_camera->generateViewMatrix());
     program->setUniform("projection", active_camera->generateProjectionMatrix());
+    program->setUniform("viewPosition", active_camera->getObject().getNode().getPosition());
 
     for (Component *l: getComponents<Light>())
     {
