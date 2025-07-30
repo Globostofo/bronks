@@ -65,8 +65,10 @@ void BronksGL::Scene::render()
 
     for (Component *l: getComponents<Light>())
     {
-        program->setUniform("lightPosition", ((Light*) l)->getObject().getNode().getPosition());
-        program->setUniform("lightColor", ((Light*) l)->getColor());
+        program->setUniform("light.position", ((Light*) l)->getObject().getNode().getPosition());
+        program->setUniform("light.ambiant", 0.2f * ((Light*) l)->getColor());
+        program->setUniform("light.diffuse", 0.5f * ((Light*) l)->getColor());
+        program->setUniform("light.specular", ((Light*) l)->getColor());
     }
 
     for (Component *mr: getComponents<MeshRenderer>())

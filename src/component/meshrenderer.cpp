@@ -28,7 +28,10 @@ void BronksGL::MeshRenderer::draw(const Program &program) const
         glm::eulerAngleXYZ(n.getRotation().x, n.getRotation().y, n.getRotation().z) *
         glm::scale(glm::mat4(1.0f), n.getScale())
     );
-    program.setUniform("objectColor", color);
+    program.setUniform("material.ambiant", color);
+    program.setUniform("material.diffuse", color);
+    program.setUniform("material.specular", { 0.5f, 0.5f, 0.5f });
+    program.setUniform("material.shininess", 64.0f);
     if (texture1) texture1->bind();
     if (texture2) texture2->bind();
     mesh->draw();

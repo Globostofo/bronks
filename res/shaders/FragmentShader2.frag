@@ -1,26 +1,41 @@
 #version 460 core
 
+struct Material
+{
+	vec3 ambiant;
+	vec3 diffuse;
+	vec3 specular;
+	float shininess;
+};
+
+struct Light
+{
+	vec3 position;
+	vec3 ambiant;
+	vec3 diffuse;
+	vec3 specular;
+};
+
 in vec3 fragPos;
 in vec3 normal;
 
 out vec4 FragColor;
 
-uniform vec3 lightPosition;
+uniform Light light;
 uniform vec3 viewPosition;
-uniform vec3 lightColor;
-uniform vec3 objectColor;
+uniform Material material;
 
 void main()
 {
-	float ambiant = 0.1;
+	vec3 ambiant = light.ambiant * material.ambiant;
 
 	vec3 norm = normalize(normal);
-	vec3 lightDir = normalize(lightPosition - fragPos);
-	float diffuse = max(dot(norm, lightDir), 0.0);
+	vec3 lightDir = normalize(light.position - fragPos);
+	vec3 diffuse = light.diffuse * (max(dot(norm, lightDir), 0.0) * vec3(1.0) * material.diffuse);
 
 	vec3 viewDir = normalize(viewPosition - fragPos);
 	vec3 reflectDir = reflect(-lightDir, norm);
-	float specular = 0.5 * pow(max(dot(viewDir, reflectDir), 0.0), 32);
+	vec3 specular = light.specular * (pow(max(dot(viewDir, reflectDir), 0.0), material.shininess) * material.specular);
 
-	FragColor = vec4((ambiant + diffuse + specular) * lightColor * objectColor, 1.0);
+	FragColor = vec4(ambiant + diffuse + specular, 1.0);
 }
