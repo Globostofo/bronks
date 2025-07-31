@@ -17,6 +17,7 @@ public:
     void setDiffuse(glm::vec3 diffuse_color);
     void setSpecular(glm::vec3 specular_color);
     void setShininess(float shininess);
+    void setTexture(Texture *texture);
 
     void apply();
 

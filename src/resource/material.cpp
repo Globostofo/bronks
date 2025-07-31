@@ -30,6 +30,10 @@ void BronksGL::Material::setShininess(float shininess)
     this->shininess = shininess;
 }
 
+void BronksGL::Material::setTexture(Texture *texture)
+{
+    this->texture = texture;
+}
 
 void BronksGL::Material::apply()
 {

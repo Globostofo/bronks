@@ -12,29 +12,32 @@
 
 using namespace BronksGL;
 
-Scene scene({ "Getting Started" }, "res/shaders/VertexShader.vert", "res/shaders/FragmentShader.frag");
+Scene scene({ "Getting Started" });
 
 int main()
 {
+    Program p(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag", GL_FRAGMENT_SHADER));
+    Material mat(&p);
     Texture t1("res/textures/awesomeface.png", GL_RGBA, GL_TEXTURE0), t2("res/textures/container.jpg", GL_RGB, GL_TEXTURE1);
+    mat.setTexture(&t2);
 
     Object rect(scene);
     rect.getNode().setPosition(glm::vec3(2.0f, 0.0f, -2.0f));
     rect.getNode().setRotation(glm::vec3(1.0f, 0.0f, 0.0f));
     rect.getNode().setScale(glm::vec3(2.0f, 2.0f, 1.0f));
-    MeshRenderer mr1(&Mesh::rectangle(), { 1.0f, 1.0f, 1.0f }, &t1, &t2);
+    MeshRenderer mr1(&Mesh::rectangle(), &mat);
     rect.addComponent(mr1);
 
     Object cube1(scene);
     cube1.getNode().setPosition(glm::vec3(0.0f, 0.0f, -1.0f));
     cube1.getNode().setRotation(glm::vec3(0.1f, 0.7f, -0.9f));
-    MeshRenderer mr2(&Mesh::cube(), { 1.0f, 1.0f, 1.0f }, &t1, &t2);
+    MeshRenderer mr2(&Mesh::cube(), &mat);
     cube1.addComponent(mr2);
 
     Object cube2(scene);
     cube2.getNode().setPosition(glm::vec3(-3.0f, 3.0f, -10.0f));
     cube2.getNode().setRotation(glm::vec3(0.5f, -0.5f, 0.5f));
-    MeshRenderer mr3(&Mesh::cube(), { 1.0f, 1.0f, 1.0f }, &t1, &t2);
+    MeshRenderer mr3(&Mesh::cube(), &mat);
     cube2.addComponent(mr3);
 
     Object camera_obj(scene);
