@@ -1,6 +1,7 @@
 #pragma once
 
 #include "bronks/core/component.h"
+#include "bronks/core/program.h"
 #include <glm/vec3.hpp>
 
 namespace BronksGL
@@ -13,6 +14,8 @@ public:
 
     glm::vec3 getColor() const;
     void setColor(const glm::vec3 &color);
+
+    void apply(Program &program);
 
 private:
     glm::vec3 color;

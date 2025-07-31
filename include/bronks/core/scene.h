@@ -16,7 +16,7 @@ class Camera;
 class Scene
 {
 public:
-    Scene(const WindowConfig &config, const std::string &vertex_shader, const std::string &fragment_shader);
+    Scene(const WindowConfig &config);
 
     void run();
     void update();
@@ -39,7 +39,6 @@ public:
     InputManager *input_manager;
     Camera *active_camera = nullptr;
 private:
-    Program *program;
     std::unordered_map<std::type_index, std::vector<Component*>> components_registry;
 };
 

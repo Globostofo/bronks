@@ -1,6 +1,7 @@
 #pragma once
 
 #include "bronks/core/component.h"
+#include "bronks/core/program.h"
 #include <glm/glm.hpp>
 
 namespace BronksGL
@@ -22,6 +23,8 @@ public:
 
     glm::mat4 generateViewMatrix();
     glm::mat4 generateProjectionMatrix();
+
+    void apply(Program &program);
 
 private:
     float fov = 45.0f, aspect_ratio = 1.0f, near_plane = 0.1f, far_plane = 100.0f;

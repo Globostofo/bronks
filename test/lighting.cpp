@@ -10,18 +10,30 @@
 
 using namespace BronksGL;
 
-Scene scene({ "Lighting" }, "res/shaders/VertexShader.vert", "res/shaders/FragmentShader2.frag");
+Scene scene({ "Lighting" });
 
 int main()
 {
+    Shader vs("res/shaders/VertexShader.vert", GL_VERTEX_SHADER),
+           fs2("res/shaders/FragmentShader2.frag", GL_FRAGMENT_SHADER),
+           fs3("res/shaders/FragmentShader3.frag", GL_FRAGMENT_SHADER);
+
     Object main_cube(scene);
-    MeshRenderer mr(&Mesh::cube(), { 1.0f, 0.5f, 0.3f }, nullptr, nullptr);
+    Program p1(vs, fs2);
+    Material mat1(&p1);
+    mat1.setAmbiant({ 1.0f, 0.5f, 0.31f });
+    mat1.setDiffuse({ 1.0f, 0.5f, 0.31f });
+    mat1.setSpecular({ 0.5f, 0.5f, 0.5f });
+    mat1.setShininess(512.0f);
+    MeshRenderer mr(&Mesh::cube(), &mat1);
     main_cube.addComponent(mr);
 
     Object light_obj(scene);
     light_obj.getNode().setPosition({ 5.0f, 2.0f, 3.0f});
     light_obj.getNode().setScale({ 0.2f, 0.2f, 0.2f});
-    MeshRenderer light_mr(&Mesh::cube(), { 1.0f, 1.0f, 1.0f }, nullptr, nullptr);
+    Program p2(vs, fs3);
+    Material mat2(&p2);
+    MeshRenderer light_mr(&Mesh::cube(), &mat2);
     light_obj.addComponent(light_mr);
     Light light;
     light_obj.addComponent(light);

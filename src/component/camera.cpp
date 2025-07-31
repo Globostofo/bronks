@@ -62,3 +62,10 @@ glm::mat4 BronksGL::Camera::generateProjectionMatrix()
 {
     return glm::perspective(glm::radians(fov), aspect_ratio, near_plane, far_plane);
 }
+
+void BronksGL::Camera::apply(Program &program)
+{
+    program.setUniform("view", generateViewMatrix());
+    program.setUniform("projection", generateProjectionMatrix());
+    program.setUniform("viewPosition", getObject().getNode().getPosition());
+}
