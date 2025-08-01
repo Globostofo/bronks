@@ -35,6 +35,11 @@ void BronksGL::Material::setTexture(Texture *texture)
     this->texture = texture;
 }
 
+void BronksGL::Material::setSpecularTexture(Texture *specular_texture)
+{
+    this->specular_texture = specular_texture;
+}
+
 void BronksGL::Material::apply()
 {
     program->use();
@@ -42,5 +47,14 @@ void BronksGL::Material::apply()
     program->setUniform("material.diffuse", diffuse_color);
     program->setUniform("material.specular", specular_color);
     program->setUniform("material.shininess", shininess);
-    if (texture) texture->bind();
+    if (texture)
+    {
+        program->setUniform("material.diffuse", texture->getUnit());
+        texture->bind();
+    }
+    if (specular_texture)
+    {
+        program->setUniform("material.specular", specular_texture->getUnit());
+        specular_texture->bind();
+    }
 }

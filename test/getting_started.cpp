@@ -18,7 +18,7 @@ int main()
 {
     Program p(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag", GL_FRAGMENT_SHADER));
     Material mat(&p);
-    Texture t1("res/textures/awesomeface.png", GL_RGBA, GL_TEXTURE0), t2("res/textures/container.jpg", GL_RGB, GL_TEXTURE1);
+    Texture t1("res/textures/awesomeface.png", GL_RGBA, 0), t2("res/textures/container.jpg", GL_RGB, 1);
     mat.setTexture(&t2);
 
     Object rect(scene);

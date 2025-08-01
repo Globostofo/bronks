@@ -18,6 +18,7 @@ public:
     void setSpecular(glm::vec3 specular_color);
     void setShininess(float shininess);
     void setTexture(Texture *texture);
+    void setSpecularTexture(Texture *texture);
 
     void apply();
 
@@ -29,6 +30,7 @@ private:
     glm::vec3 specular_color = { 1.0f, 1.0, 1.0f };
     float shininess = 32.0f;
     Texture *texture = nullptr;
+    Texture *specular_texture = nullptr;
 };
 
 } // namespace BronksGL

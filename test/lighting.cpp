@@ -16,7 +16,11 @@ int main()
 {
     Shader vs("res/shaders/VertexShader.vert", GL_VERTEX_SHADER),
            fs2("res/shaders/FragmentShader2.frag", GL_FRAGMENT_SHADER),
-           fs3("res/shaders/FragmentShader3.frag", GL_FRAGMENT_SHADER);
+           fs3("res/shaders/FragmentShader3.frag", GL_FRAGMENT_SHADER),
+           fs4("res/shaders/FragmentShader4.frag", GL_FRAGMENT_SHADER);
+
+    Texture tex("res/textures/container2.png", GL_RGBA, 0);
+    Texture spec_tex("res/textures/container2_specular.png", GL_RGBA, 1);
 
     Object main_cube(scene);
     Program p1(vs, fs2);
@@ -24,16 +28,27 @@ int main()
     mat1.setAmbiant({ 1.0f, 0.5f, 0.31f });
     mat1.setDiffuse({ 1.0f, 0.5f, 0.31f });
     mat1.setSpecular({ 0.5f, 0.5f, 0.5f });
-    mat1.setShininess(512.0f);
-    MeshRenderer mr(&Mesh::cube(), &mat1);
-    main_cube.addComponent(mr);
+    mat1.setShininess(64.0f);
+    mat1.setTexture(&tex);
+    MeshRenderer mr1(&Mesh::cube(), &mat1);
+    main_cube.addComponent(mr1);
+
+    Object container(scene);
+    container.getNode().setPosition({ 0.0f, -1.0f, 0.0f });
+    Program p2(vs, fs4);
+    Material mat2(&p2);
+    mat2.setShininess(32.0f);
+    mat2.setTexture(&tex);
+    mat2.setSpecularTexture(&spec_tex);
+    MeshRenderer mr2(&Mesh::cube(), &mat2);
+    container.addComponent(mr2);
 
     Object light_obj(scene);
     light_obj.getNode().setPosition({ 5.0f, 2.0f, 3.0f});
     light_obj.getNode().setScale({ 0.2f, 0.2f, 0.2f});
-    Program p2(vs, fs3);
-    Material mat2(&p2);
-    MeshRenderer light_mr(&Mesh::cube(), &mat2);
+    Program p3(vs, fs3);
+    Material mat3(&p3);
+    MeshRenderer light_mr(&Mesh::cube(), &mat3);
     light_obj.addComponent(light_mr);
     Light light;
     light_obj.addComponent(light);

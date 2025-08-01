@@ -4,7 +4,7 @@
 #include <stb_image.h>
 #include <stdexcept>
 
-BronksGL::Texture::Texture(const std::string &image_path, const unsigned short format, const unsigned short unit)
+BronksGL::Texture::Texture(const std::string &image_path, const unsigned short format, const int unit)
 {
     this->unit = unit;
 
@@ -30,11 +30,16 @@ BronksGL::Texture::Texture(const std::string &image_path, const unsigned short f
 
 void BronksGL::Texture::bind() const
 {
-    glActiveTexture(unit);
+    glActiveTexture(GL_TEXTURE0+unit);
     glBindTexture(GL_TEXTURE_2D, id);
 }
 
 unsigned BronksGL::Texture::getId() const
 {
     return id;
+}
+
+int BronksGL::Texture::getUnit() const
+{
+    return unit;
 }
