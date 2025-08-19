@@ -19,6 +19,7 @@ public:
     void setShininess(float shininess);
     void setTexture(Texture *texture);
     void setSpecularTexture(Texture *texture);
+    void setEmissionMap(Texture *texture);
 
     void apply();
 
@@ -31,6 +32,7 @@ private:
     float shininess = 32.0f;
     Texture *texture = nullptr;
     Texture *specular_texture = nullptr;
+    Texture *emission_map = nullptr;
 };
 
 } // namespace BronksGL

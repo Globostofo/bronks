@@ -21,6 +21,7 @@ int main()
 
     Texture tex("res/textures/container2.png", GL_RGBA, 0);
     Texture spec_tex("res/textures/container2_specular.png", GL_RGBA, 1);
+    Texture emission_map("res/textures/matrix.jpg", GL_RGB, 2);
 
     Object main_cube(scene);
     Program p1(vs, fs2);
@@ -32,7 +33,7 @@ int main()
     mat1.setTexture(&tex);
     MeshRenderer mr1(&Mesh::cube(), &mat1);
     main_cube.addComponent(mr1);
-
+    
     Object container(scene);
     container.getNode().setPosition({ 0.0f, -1.0f, 0.0f });
     Program p2(vs, fs4);
@@ -40,6 +41,7 @@ int main()
     mat2.setShininess(32.0f);
     mat2.setTexture(&tex);
     mat2.setSpecularTexture(&spec_tex);
+    mat2.setEmissionMap(&emission_map);
     MeshRenderer mr2(&Mesh::cube(), &mat2);
     container.addComponent(mr2);
 

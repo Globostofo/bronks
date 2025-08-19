@@ -40,6 +40,11 @@ void BronksGL::Material::setSpecularTexture(Texture *specular_texture)
     this->specular_texture = specular_texture;
 }
 
+void BronksGL::Material::setEmissionMap(Texture *emission_map)
+{
+    this->emission_map = emission_map;
+}
+
 void BronksGL::Material::apply()
 {
     program->use();
@@ -56,5 +61,10 @@ void BronksGL::Material::apply()
     {
         program->setUniform("material.specular", specular_texture->getUnit());
         specular_texture->bind();
+    }
+    if (emission_map)
+    {
+        program->setUniform("material.emission", emission_map->getUnit());
+        emission_map->bind();
     }
 }

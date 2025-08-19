@@ -4,6 +4,7 @@ struct Material
 {
 	sampler2D diffuse;
 	sampler2D specular;
+	sampler2D emission;
 	float shininess;
 };
 
@@ -37,5 +38,7 @@ void main()
 	vec3 reflectDir = reflect(-lightDir, norm);
 	vec3 specular = light.specular * (pow(max(dot(viewDir, reflectDir), 0.0), material.shininess) * vec3(texture(material.specular, texCoords)));
 
-	FragColor = vec4(ambiant + diffuse + specular, 1.0);
+	vec3 emission = vec3(texture(material.emission, texCoords));
+
+	FragColor = vec4(ambiant + diffuse + specular + emission, 1.0);
 }
