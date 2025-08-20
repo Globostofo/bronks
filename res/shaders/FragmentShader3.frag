@@ -2,12 +2,12 @@
 
 out vec4 FragColor;
 
-struct Light
+struct PointLight
 {
 	vec3 specular;
 };
 
-uniform Light light;
+uniform PointLight light;
 
 void main()
 {

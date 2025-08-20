@@ -6,19 +6,17 @@
 
 namespace BronksGL
 {
-    
+
 class Light : public Component
 {
 public:
-    Light(glm::vec3 color={ 1.0f, 1.0f, 1.0f });
-
     glm::vec3 getColor() const;
     void setColor(const glm::vec3 &color);
 
-    void apply(Program &program);
+    virtual void apply(Program &program, int index) const = 0;
 
 private:
-    glm::vec3 color;
+    glm::vec3 color = {1.0f, 1.0f, 1.0f};
 };
 
 } // namespace BronksGL

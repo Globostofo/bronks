@@ -1,8 +1,10 @@
 #include "bronks/component/camera.h"
-#include "bronks/component/light.h"
+#include "bronks/component/directionallight.h"
 #include "bronks/component/meshrenderer.h"
 #include "bronks/component/node.h"
+#include "bronks/component/pointlight.h"
 #include "bronks/component/script.h"
+#include "bronks/component/spotlight.h"
 #include "bronks/core/object.h"
 #include "bronks/core/scene.h"
 #include "bronks/resource/shader.h"
@@ -34,32 +36,58 @@ int main()
     MeshRenderer mr1(&Mesh::cube(), &mat1);
     main_cube.addComponent(mr1);
     
-    Object container(scene);
-    container.getNode().setPosition({ 0.0f, -1.0f, 0.0f });
+    int n = 15;
+    Object *containers[n];
+    MeshRenderer *mrc[n];
     Program p2(vs, fs4);
     Material mat2(&p2);
     mat2.setShininess(32.0f);
     mat2.setTexture(&tex);
     mat2.setSpecularTexture(&spec_tex);
     mat2.setEmissionMap(&emission_map);
-    MeshRenderer mr2(&Mesh::cube(), &mat2);
-    container.addComponent(mr2);
+    for (int i=0; i<n; ++i)
+    {
+        containers[i] = new Object(scene);
+        containers[i]->getNode().setPosition({ rand()%10-5, rand()%10-5, rand()%10-5 });
+        containers[i]->getNode().setRotation({ rand()%360, rand()%360, rand()%360 });
+        mrc[i] = new MeshRenderer(&Mesh::cube(), &mat2);
+        containers[i]->addComponent(*mrc[i]);
+    }
 
     Object light_obj(scene);
-    light_obj.getNode().setPosition({ 5.0f, 2.0f, 3.0f});
+    light_obj.getNode().setPosition({ -5.0f, 0.0f, 0.0f });
     light_obj.getNode().setScale({ 0.2f, 0.2f, 0.2f});
     Program p3(vs, fs3);
     Material mat3(&p3);
     MeshRenderer light_mr(&Mesh::cube(), &mat3);
     light_obj.addComponent(light_mr);
-    Light light;
+    PointLight light;
+    light.setColor({ 1.0f, 0.0f, 1.0f });
     light_obj.addComponent(light);
+    
+    Object light_obj2(scene);
+    light_obj2.getNode().setPosition({ 5.0f, 0.0f, 0.0f });
+    light_obj2.getNode().setScale({ 0.2f, 0.2f, 0.2f});
+    MeshRenderer light_mr2(&Mesh::cube(), &mat3);
+    light_obj2.addComponent(light_mr2);
+    PointLight light2;
+    light2.setColor({ 0.0f, 1.0f, 0.0f });
+    light_obj2.addComponent(light2);
+
+    Object dir_light_obj(scene);
+    dir_light_obj.getNode().setRotation({ -1.57f, 0.0f, 0.0f });
+    DirectionalLight dir_light;
+    dir_light.setColor({ 1.0f, 1.0f, 1.0f });
+    dir_light_obj.addComponent(dir_light);
 
     Object camera_obj(scene);
     Camera camera;
     camera_obj.addComponent(camera);
     FreeCamera camera_script;
     camera_obj.addComponent<Script>(camera_script);
+    SpotLight spotLight;
+    spotLight.setColor({1.0f, 1.0f, 0.0f});
+    camera_obj.addComponent(spotLight);
     scene.setActiveCamera(camera);
 
     glfwSetInputMode(scene.window->getNativeWindow(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);

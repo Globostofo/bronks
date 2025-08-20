@@ -4,14 +4,6 @@
 #include "bronks/core/object.h"
 #include <glm/gtc/matrix_transform.hpp>
 
-glm::vec3 BronksGL::Camera::computeDirection()
-{
-    glm::vec3 rotation = getObject().getNode().getRotation();
-    return glm::normalize(glm::vec3(glm::cos(rotation.y) * glm::cos(rotation.x),
-                                    glm::sin(rotation.x),
-                                    glm::sin(rotation.y) * glm::cos(rotation.x)));
-}
-
 float BronksGL::Camera::getFov()
 {
     return fov;
@@ -54,8 +46,8 @@ void BronksGL::Camera::setFarPlane(const float far_plane)
 
 glm::mat4 BronksGL::Camera::generateViewMatrix()
 {
-    glm::vec3 position = getObject().getNode().getPosition();
-    return glm::lookAt(position, position + computeDirection(), glm::vec3(0.0f, 1.0f, 0.0f));
+    Node n = getObject().getNode();
+    return glm::lookAt(n.getPosition(), n.getPosition() + n.computeDirection(), glm::vec3(0.0f, 1.0f, 0.0f));
 }
 
 glm::mat4 BronksGL::Camera::generateProjectionMatrix()

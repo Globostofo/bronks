@@ -20,12 +20,12 @@ public:
 
     Node &getNode();
 
-    template<typename T> T &getComponent()
+    template<typename T> T *getComponent()
     {
         auto it = components.find(typeid(T));
         if (it != components.end())
-            return *(T*) it->second;
-        throw std::runtime_error(std::string("Object has no component of type ") + typeid(T).name());
+            return (T*) it->second;
+        return nullptr;
     }
 
     template<typename T> void addComponent(T &component)

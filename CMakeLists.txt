@@ -20,9 +20,12 @@ set(SOURCES
     src/core/component.cpp
     
     src/component/camera.cpp
+    src/component/directionallight.cpp
     src/component/light.cpp
     src/component/meshrenderer.cpp
     src/component/node.cpp
+    src/component/pointlight.cpp
+    src/component/spotlight.cpp
 
     src/input/inputmanager.cpp
 

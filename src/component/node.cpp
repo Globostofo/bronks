@@ -29,3 +29,10 @@ void BronksGL::Node::setScale(const glm::vec3 &scale)
 {
     this->scale = scale;
 }
+
+glm::vec3 BronksGL::Node::computeDirection()
+{
+    return glm::normalize(glm::vec3(glm::cos(rotation.y) * glm::cos(rotation.x),
+                                    glm::sin(rotation.x),
+                                    glm::sin(rotation.y) * glm::cos(rotation.x)));
+}

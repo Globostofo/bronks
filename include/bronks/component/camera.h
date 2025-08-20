@@ -10,7 +10,6 @@ namespace BronksGL
 class Camera : public Component
 {
 public:
-    glm::vec3 computeDirection();
     float getFov();
     float getAspectRatio();
     float getNearPlane();

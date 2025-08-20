@@ -1,10 +1,12 @@
 #include "bronks/core/scene.h"
 
 #include "bronks/component/camera.h"
-#include "bronks/component/light.h"
+#include "bronks/component/directionallight.h"
 #include "bronks/component/meshrenderer.h"
 #include "bronks/component/node.h"
+#include "bronks/component/pointlight.h"
 #include "bronks/component/script.h"
+#include "bronks/component/spotlight.h"
 #include "bronks/core/object.h"
 #include "bronks/resource/shader.h"
 
@@ -65,9 +67,23 @@ void BronksGL::Scene::render()
         {
             p->use();
             active_camera->apply(*p);
-            for (Component *l: getComponents<Light>())
-                ((Light *) l)->apply(*p);
+
+            for (int i=0; i<components_registry[typeid(DirectionalLight)].size(); ++i)
+                ((DirectionalLight *) components_registry[typeid(DirectionalLight)][i])->apply(*p, i);
+            
+            for (int i=0; i<components_registry[typeid(PointLight)].size(); ++i)
+                ((PointLight *) components_registry[typeid(PointLight)][i])->apply(*p, i);
+
+            for (int i=0; i<components_registry[typeid(SpotLight)].size(); ++i)
+                ((SpotLight *) components_registry[typeid(SpotLight)][i])->apply(*p, i);
+
             last = p;
+        }
+
+        PointLight *pl = mr->getObject().getComponent<PointLight>();
+        if (pl)
+        {
+            p->setUniform("light.specular", pl->getColor());
         }
 
         mr->draw();

@@ -13,13 +13,13 @@ class FreeCamera : public Script
 public:
     void onStart() override
     {
-        camera = &getObject().getComponent<Camera>();
+        camera = getObject().getComponent<Camera>();
     }
 
     void onUpdate(float delta_time) override
     {
         // position
-        glm::vec3 h_direction = glm::normalize(camera->computeDirection() * glm::vec3(1.0f, 0.0f, 1.0f));
+        glm::vec3 h_direction = glm::normalize(getObject().getNode().computeDirection() * glm::vec3(1.0f, 0.0f, 1.0f));
         glm::vec3 input_dir = ((float) forward-backward)*h_direction + ((float) left-right)*glm::normalize(glm::cross(glm::vec3(0.0f, 1.0f, 0.0f), h_direction)) + ((float) up-down)*glm::vec3(0.0f, 1.0f, 0.0f);
         if (glm::length(input_dir))
             getObject().getNode().setPosition(getObject().getNode().getPosition() + glm::normalize(input_dir) * delta_time * 5.0f);
