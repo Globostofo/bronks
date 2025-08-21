@@ -11,6 +11,7 @@ find_package(OpenGL REQUIRED)
 add_subdirectory(external/glad)
 add_subdirectory(external/glm)
 add_subdirectory(external/stb_image)
+add_subdirectory(external/assimp)
 
 set(SOURCES
     src/core/scene.cpp
@@ -41,6 +42,7 @@ set(ALL_LIBS
     glad
     glm
     stb_image
+    assimp
 )
 
 add_library(bronksgl STATIC ${SOURCES})
