@@ -18,8 +18,8 @@ int main()
 {
     Program p(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag", GL_FRAGMENT_SHADER));
     Material mat(&p);
-    Texture t1 = Texture::loadFromFile("res/textures/awesomeface.png", GL_RGBA),
-            t2 = Texture::loadFromFile("res/textures/container.jpg", GL_RGB);
+    Texture t1 = Texture::loadFromFile("res/textures/awesomeface.png"),
+            t2 = Texture::loadFromFile("res/textures/container.jpg");
     mat.setTexture(&t2);
 
     Object rect(scene);

@@ -21,9 +21,9 @@ int main()
            fs3("res/shaders/FragmentShader3.frag", GL_FRAGMENT_SHADER),
            fs4("res/shaders/FragmentShader4.frag", GL_FRAGMENT_SHADER);
 
-    Texture tex = Texture::loadFromFile("res/textures/container2.png", GL_RGBA),
-            spec_tex = Texture::loadFromFile("res/textures/container2_specular.png", GL_RGBA),
-            emission_map = Texture::loadFromFile("res/textures/matrix.jpg", GL_RGB);
+    Texture tex = Texture::loadFromFile("res/textures/container2.png"),
+            spec_tex = Texture::loadFromFile("res/textures/container2_specular.png"),
+            emission_map = Texture::loadFromFile("res/textures/matrix.jpg");
 
     Object main_cube(scene);
     Program p1(vs, fs2);

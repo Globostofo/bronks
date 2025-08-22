@@ -4,13 +4,18 @@
 #include <stb_image.h>
 #include <stdexcept>
 
-BronksGL::Texture &BronksGL::Texture::loadFromFile(const std::string &image_path, const unsigned short format)
+BronksGL::Texture &BronksGL::Texture::loadFromFile(const std::string &image_path)
 {
     int width, height, channels;
+    GLenum format;
     stbi_set_flip_vertically_on_load(true);
     unsigned char *img = stbi_load(image_path.c_str(), &width, &height, &channels, 0);
     if (!img)
-    throw std::runtime_error("Cannot open image \"" + image_path + "\"");
+        throw std::runtime_error("Cannot open image \"" + image_path + "\"");
+
+    if (channels == 1) format = GL_RED;
+    else if (channels == 3) format = GL_RGB;
+    else if (channels == 4) format = GL_RGBA;
     
     Texture *tex = new Texture();
     glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, img);

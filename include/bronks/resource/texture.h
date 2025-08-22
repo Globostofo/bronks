@@ -8,7 +8,7 @@ namespace BronksGL
 class Texture
 {
 public:
-    static Texture & loadFromFile(const std::string &image_path, const unsigned short format);
+    static Texture & loadFromFile(const std::string &image_path);
 
     Texture();
 
