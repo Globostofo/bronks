@@ -11,13 +11,22 @@ class Node : public Component
 {
 public:
     glm::vec3 getPosition() const;
+    glm::vec3 getWorldPosition() const;
     void setPosition(const glm::vec3 &position);
 
     glm::vec3 getRotation() const;
+    glm::vec3 getWorldRotation() const;
     void setRotation(const glm::vec3 &rotation);
     
     glm::vec3 getScale() const;
+    glm::vec3 getWorldScale() const;
     void setScale(const glm::vec3 &scale);
+
+    Node *getParent() const;
+    
+    std::vector<Node *> getChildren() const;
+    void addChild(Node *child);
+    void removeChild(Node *child);
 
     glm::vec3 computeDirection();
 

@@ -12,7 +12,7 @@ namespace BronksGL
 
 class Component;
 class Node;
-    
+
 class Object
 {
 public:

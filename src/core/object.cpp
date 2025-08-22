@@ -9,6 +9,7 @@ BronksGL::Object::Object(Scene &scene)
 {
     this->scene = &scene;
     node = new Node();
+    node->setObject(*this);
 }
 
 BronksGL::Node &BronksGL::Object::getNode()

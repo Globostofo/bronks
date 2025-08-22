@@ -21,10 +21,11 @@ BronksGL::Material *BronksGL::MeshRenderer::getMaterial() const
 void BronksGL::MeshRenderer::draw() const
 {
     Node n = getObject().getNode();
+    glm::vec3 worldRotation = n.getWorldRotation();
     mat->getProgram()->setUniform("model",
-        glm::translate(glm::mat4(1.0f), n.getPosition()) *
-        glm::eulerAngleXYZ(n.getRotation().x, n.getRotation().y, n.getRotation().z) *
-        glm::scale(glm::mat4(1.0f), n.getScale())
+        glm::translate(glm::mat4(1.0f), n.getWorldPosition()) *
+        glm::eulerAngleXYZ(worldRotation.x, worldRotation.y, worldRotation.z) *
+        glm::scale(glm::mat4(1.0f), n.getWorldScale())
     );
     mat->apply();
     mesh->draw();

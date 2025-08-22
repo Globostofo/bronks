@@ -14,3 +14,4 @@ endmacro()
 
 COMPILE_TEST(getting_started)
 COMPILE_TEST(lighting)
+COMPILE_TEST(model_loading)

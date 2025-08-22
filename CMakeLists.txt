@@ -19,6 +19,7 @@ set(SOURCES
     src/core/program.cpp
     src/core/object.cpp
     src/core/component.cpp
+    src/core/modelloader.cpp
     
     src/component/camera.cpp
     src/component/directionallight.cpp

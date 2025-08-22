@@ -61,6 +61,7 @@ void BronksGL::Scene::render()
     for (Component *c: getComponents<MeshRenderer>())
     {   
         MeshRenderer *mr = (MeshRenderer *) c;
+        // printf("rendering MR %p\n", mr);
         Program *p = mr->getMaterial()->getProgram();
 
         if (p != last)
