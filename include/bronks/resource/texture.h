@@ -8,16 +8,16 @@ namespace BronksGL
 class Texture
 {
 public:
-    Texture(const std::string &image_path, const unsigned short format, const int unit);
+    static Texture & loadFromFile(const std::string &image_path, const unsigned short format);
 
-    void bind() const;
+    Texture();
+
+    void bind(const int unit) const;
 
     unsigned getId() const;
-    int getUnit() const;
 
 private:
     unsigned id;
-    int unit;
 };
 
 } // namespace BronksGL

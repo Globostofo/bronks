@@ -54,17 +54,17 @@ void BronksGL::Material::apply()
     program->setUniform("material.shininess", shininess);
     if (texture)
     {
-        program->setUniform("material.diffuse", texture->getUnit());
-        texture->bind();
+        program->setUniform("material.diffuse", 0);
+        texture->bind(0);
     }
     if (specular_texture)
     {
-        program->setUniform("material.specular", specular_texture->getUnit());
-        specular_texture->bind();
+        program->setUniform("material.specular", 1);
+        specular_texture->bind(1);
     }
     if (emission_map)
     {
-        program->setUniform("material.emission", emission_map->getUnit());
-        emission_map->bind();
+        program->setUniform("material.emission", 2);
+        emission_map->bind(2);
     }
 }
