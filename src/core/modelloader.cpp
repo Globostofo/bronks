@@ -9,14 +9,15 @@
 #include "bronks/resource/mesh.h"
 #include "bronks/resource/texture.h"
 
-BronksGL::Texture &processTexture(const aiMaterial *material, aiTextureType type, const std::string &directory)
+BronksGL::Texture *processTexture(const aiMaterial *material, aiTextureType type, const std::string &directory)
 {
     if (material->GetTextureCount(type))
     {
         aiString str;
         material->GetTexture(type, 0, &str);
-        return BronksGL::Texture::loadFromFile(directory + str.C_Str());
+        return &BronksGL::Texture::loadFromFile(directory + str.C_Str());
     }
+    return nullptr;
 }
 
 BronksGL::Object *processNode(BronksGL::Scene &bScene, std::vector<BronksGL::Material *> &bMaterials, std::vector<BronksGL::Mesh *> &bMeshes, std::vector<unsigned> &meshMat, const aiScene *scene, const aiNode *node)
@@ -43,8 +44,8 @@ BronksGL::Object &BronksGL::ModelLoader::loadModel(Scene &bScene, Program &progr
     {
         const aiMaterial *material = scene->mMaterials[i];
         bMaterials[i] = new Material(&program);
-        bMaterials[i]->setTexture(&processTexture(material, aiTextureType_DIFFUSE, model_directory));
-        bMaterials[i]->setSpecularTexture(&processTexture(material, aiTextureType_SPECULAR, model_directory));
+        bMaterials[i]->setTexture(processTexture(material, aiTextureType_DIFFUSE, model_directory));
+        bMaterials[i]->setSpecularTexture(processTexture(material, aiTextureType_SPECULAR, model_directory));
     }
 
     std::vector<Mesh *> bMeshes(scene->mNumMeshes);
