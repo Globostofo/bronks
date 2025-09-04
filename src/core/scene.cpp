@@ -19,6 +19,7 @@ BronksGL::Scene::Scene(const WindowConfig &config)
 
     glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     glEnable(GL_DEPTH_TEST);
+    glEnable(GL_CULL_FACE);
 
     glfwSetFramebufferSizeCallback(window->getNativeWindow(), [](GLFWwindow *window, int width, int height) {
         glViewport(0, 0, width, height);
