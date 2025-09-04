@@ -1,6 +1,10 @@
+#include "bronks/component/pointlight.h"
+#include "bronks/component/meshrenderer.h"
 #include "bronks/core/modelloader.h"
 #include "bronks/core/scene.h"
+#include "bronks/resource/mesh.h"
 #include "bronks/resource/shader.h"
+#include "bronks/resource/texture.h"
 #include "freecamera.h"
 
 using namespace BronksGL;
@@ -10,10 +14,40 @@ Scene scene({"Advanced OpenGL"});
 int main()
 {
     Shader vs("res/shaders/VertexShader.vert", GL_VERTEX_SHADER),
+           fs3("res/shaders/FragmentShader3.frag", GL_FRAGMENT_SHADER),
+           fs5("res/shaders/FragmentShader5.frag", GL_FRAGMENT_SHADER),
            fs("res/shaders/DepthFragmentShader.frag", GL_FRAGMENT_SHADER);
+
+    Texture tex = Texture::loadFromFile("res/textures/grass.png"),
+            windowTex = Texture::loadFromFile("res/textures/blending_transparent_window.png");
 
     Program p(vs, fs);
     Object backpack = ModelLoader::loadModel(scene, p, "res/models/backpack/", "backpack.obj");
+
+    int n = 10;
+    Object *grass[n];
+    Program p2(vs, fs5);
+    Material mat(&p2);
+    mat.setTexture(&tex);
+    for (int i=0; i<n; ++i)
+    {
+        grass[i] = new Object(scene);
+        grass[i]->getNode().setPosition({ rand()%10-5, 0, rand()%10-5 });
+        grass[i]->getNode().setRotation({ 0, rand()%10-5, 0 });
+        grass[i]->addComponent(*new MeshRenderer(&Mesh::rectangle(), &mat));
+    }
+
+    Object light_obj(scene);
+    light_obj.getNode().setPosition({ -5.0f, 0.0f, 0.0f });
+    light_obj.getNode().setScale({ 0.2f, 0.2f, 0.2f});
+    Program p3(vs, fs3);
+    Material mat3(&p3);
+    MeshRenderer light_mr(&Mesh::cube(), &mat3);
+    light_obj.addComponent(light_mr);
+    PointLight light;
+    light.setLinear(0.022f);
+    light.setQuadratic(0.0019);
+    light_obj.addComponent(light);
 
     Object camera_obj(scene);
     Camera camera;
