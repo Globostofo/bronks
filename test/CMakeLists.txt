@@ -16,3 +16,5 @@ COMPILE_TEST(getting_started)
 COMPILE_TEST(lighting)
 COMPILE_TEST(model_loading)
 COMPILE_TEST(advanced_opengl)
+
+COMPILE_TEST(step9)
