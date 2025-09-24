@@ -102,13 +102,13 @@ void main()
     vec3 norm = normalize(normal);
     vec3 viewDir = normalize(viewPosition - fragPos);
 
-    for (int i=0; i<1; ++i)
+    for (int i=0; i<0; ++i)
         outputColor += computeDirLight(dirLights[i], norm, viewDir);
     
-    for (int i=0; i<2; ++i)
+    for (int i=0; i<1; ++i)
         outputColor += computePointLight(pointLights[i], norm, viewDir);
     
-    for (int i=0; i<1; ++i)
+    for (int i=0; i<0; ++i)
         outputColor += computeSpotLight(spotLights[i], norm, viewDir);
 
     // emission
