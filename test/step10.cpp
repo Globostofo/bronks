@@ -18,7 +18,7 @@ Scene scene({ "Step 10" });
 Mesh *generate_cylinder(int n, float radius1, float radius2)
 {
     std::vector<float> vertices(16 * n);
-    std::vector<unsigned> indices(12 * n);
+    std::vector<unsigned> indices(6 * n);
 
     for (int i=0; i<n; ++i)
     {
@@ -49,25 +49,15 @@ Mesh *generate_cylinder(int n, float radius1, float radius2)
         vertices[16*i + 15] = 0.0f;
 
         // Triangle 1
-        indices[12*i +  0] = (2*i + 0) % (2*n);
-        indices[12*i +  1] = (2*i + 2) % (2*n);
-        indices[12*i +  2] = (2*i + 3) % (2*n);
+        indices[6*i +  0] = (2*i + 0) % (2*n);
+        indices[6*i +  1] = (2*i + 2) % (2*n);
+        indices[6*i +  2] = (2*i + 3) % (2*n);
 
         // Triangle 2
-        indices[12*i +  3] = (2*i + 0) % (2*n);
-        indices[12*i +  4] = (2*i + 3) % (2*n);
-        indices[12*i +  5] = (2*i + 1) % (2*n);
+        indices[6*i +  3] = (2*i + 0) % (2*n);
+        indices[6*i +  4] = (2*i + 3) % (2*n);
+        indices[6*i +  5] = (2*i + 1) % (2*n);
 
-        // Manually added reversed triangles because face culling is enabled
-        // Triangle 3
-        indices[12*i +  6] = (2*i + 0) % (2*n);
-        indices[12*i +  7] = (2*i + 3) % (2*n);
-        indices[12*i +  8] = (2*i + 2) % (2*n);
-
-        // Triangle 4
-        indices[12*i +  9] = (2*i + 0) % (2*n);
-        indices[12*i + 10] = (2*i + 1) % (2*n);
-        indices[12*i + 11] = (2*i + 3) % (2*n);
     }
 
     return new Mesh(vertices, indices);

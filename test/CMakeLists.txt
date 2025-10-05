@@ -19,3 +19,4 @@ COMPILE_TEST(advanced_opengl)
 
 COMPILE_TEST(step9)
 COMPILE_TEST(step10)
+COMPILE_TEST(step11)
