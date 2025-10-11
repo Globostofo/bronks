@@ -18,8 +18,8 @@ int main()
            fs5("res/shaders/FragmentShader5.frag", GL_FRAGMENT_SHADER),
            fs("res/shaders/DepthFragmentShader.frag", GL_FRAGMENT_SHADER);
 
-    Texture tex = Texture::loadFromFile("res/textures/grass.png"),
-            windowTex = Texture::loadFromFile("res/textures/blending_transparent_window.png");
+    Texture tex = Texture::loadFromFile("res/textures/grass.png");
+            // windowTex = Texture::loadFromFile("res/textures/blending_transparent_window.png");
 
     Program p(vs, fs);
     Object backpack = ModelLoader::loadModel(scene, p, "res/models/backpack/", "backpack.obj");
