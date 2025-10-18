@@ -13,6 +13,7 @@ Tiny C++ graphics library based on OpenGL, inspired by https://learnopengl.com/.
 ### Compilation steps
 
 ```sh
+git submodule update --init --recursive
 ./bootstrap.sh
 cd build/
 make -j $(nproc)
