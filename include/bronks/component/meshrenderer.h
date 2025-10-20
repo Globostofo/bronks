@@ -7,7 +7,7 @@
 
 #include "bronks/core/component.h"
 #include "bronks/core/program.h"
-#include "bronks/resource/material.h"
+#include "bronks/resource/materials/material.h"
 #include "bronks/resource/mesh.h"
 #include "bronks/resource/texture.h"
 

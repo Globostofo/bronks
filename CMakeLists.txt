@@ -31,7 +31,9 @@ set(SOURCES
 
     src/input/inputmanager.cpp
 
-    src/resource/material.cpp
+    src/resource/materials/material.cpp
+    src/resource/materials/colormaterial.cpp
+    src/resource/materials/texture2dmaterial.cpp
     src/resource/mesh.cpp
     src/resource/shader.cpp
     src/resource/texture.cpp

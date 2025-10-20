@@ -5,6 +5,7 @@
 #include "bronks/core/modelloader.h"
 #include "bronks/core/object.h"
 #include "bronks/core/scene.h"
+#include "bronks/resource/materials/colormaterial.h"
 #include "freecamera.h"
 
 using namespace BronksGL;
@@ -24,7 +25,7 @@ int main()
     light_obj.getNode().setPosition({ -5.0f, 0.0f, 0.0f });
     light_obj.getNode().setScale({ 0.2f, 0.2f, 0.2f});
     Program p3(vs, fs3);
-    Material mat3(&p3);
+    Material mat3(&p3, new ColorMaterial());
     MeshRenderer light_mr(&Mesh::cube(), &mat3);
     light_obj.addComponent(light_mr);
     PointLight light;

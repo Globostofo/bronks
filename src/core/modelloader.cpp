@@ -5,7 +5,8 @@
 #include <assimp/postprocess.h>
 #include "bronks/component/meshrenderer.h"
 #include "bronks/component/node.h"
-#include "bronks/resource/material.h"
+#include "bronks/resource/materials/material.h"
+#include "bronks/resource/materials/texture2dmaterial.h"
 #include "bronks/resource/mesh.h"
 #include "bronks/resource/texture.h"
 
@@ -43,9 +44,10 @@ BronksGL::Object &BronksGL::ModelLoader::loadModel(Scene &bScene, Program &progr
     for (int i=0; i<scene->mNumMaterials; ++i)
     {
         const aiMaterial *material = scene->mMaterials[i];
-        bMaterials[i] = new Material(&program);
-        bMaterials[i]->setTexture(processTexture(material, aiTextureType_DIFFUSE, model_directory));
-        bMaterials[i]->setSpecularTexture(processTexture(material, aiTextureType_SPECULAR, model_directory));
+        Texture2dMaterial *tex_mat_data = new Texture2dMaterial();
+        tex_mat_data->setTexture(processTexture(material, aiTextureType_DIFFUSE, model_directory));
+        tex_mat_data->setSpecularTexture(processTexture(material, aiTextureType_SPECULAR, model_directory));
+        bMaterials[i] = new Material(&program, tex_mat_data);
     }
 
     std::vector<Mesh *> bMeshes(scene->mNumMeshes);

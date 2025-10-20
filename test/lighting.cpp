@@ -7,6 +7,9 @@
 #include "bronks/component/spotlight.h"
 #include "bronks/core/object.h"
 #include "bronks/core/scene.h"
+#include "bronks/resource/materials/colormaterial.h"
+#include "bronks/resource/materials/material.h"
+#include "bronks/resource/materials/texture2dmaterial.h"
 #include "bronks/resource/shader.h"
 #include "freecamera.h"
 
@@ -27,12 +30,12 @@ int main()
 
     Object main_cube(scene);
     Program p1(vs, fs2);
-    Material mat1(&p1);
-    mat1.setAmbiant({ 1.0f, 0.5f, 0.31f });
-    mat1.setDiffuse({ 1.0f, 0.5f, 0.31f });
-    mat1.setSpecular({ 0.5f, 0.5f, 0.5f });
-    mat1.setShininess(64.0f);
-    mat1.setTexture(&tex);
+    ColorMaterial color_mat_data;
+    color_mat_data.setAmbiant({ 1.0f, 0.5f, 0.31f });
+    color_mat_data.setDiffuse({ 1.0f, 0.5f, 0.31f });
+    color_mat_data.setSpecular({ 0.5f, 0.5f, 0.5f });
+    color_mat_data.setShininess(64.0f);
+    Material mat1(&p1, &color_mat_data);
     MeshRenderer mr1(&Mesh::cube(), &mat1);
     main_cube.addComponent(mr1);
     
@@ -40,11 +43,12 @@ int main()
     Object *containers[n];
     MeshRenderer *mrc[n];
     Program p2(vs, fs4);
-    Material mat2(&p2);
-    mat2.setShininess(32.0f);
-    mat2.setTexture(&tex);
-    mat2.setSpecularTexture(&spec_tex);
-    mat2.setEmissionMap(&emission_map);
+    Texture2dMaterial tex_mat_data;
+    tex_mat_data.setShininess(32.0f);
+    tex_mat_data.setTexture(&tex);
+    tex_mat_data.setSpecularTexture(&spec_tex);
+    tex_mat_data.setEmissionMap(&emission_map);
+    Material mat2(&p2, &tex_mat_data);
     for (int i=0; i<n; ++i)
     {
         containers[i] = new Object(scene);
@@ -58,7 +62,7 @@ int main()
     light_obj.getNode().setPosition({ -5.0f, 0.0f, 0.0f });
     light_obj.getNode().setScale({ 0.2f, 0.2f, 0.2f});
     Program p3(vs, fs3);
-    Material mat3(&p3);
+    Material mat3(&p3, new ColorMaterial());
     MeshRenderer light_mr(&Mesh::cube(), &mat3);
     light_obj.addComponent(light_mr);
     PointLight light;

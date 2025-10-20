@@ -2,6 +2,8 @@
 #include "bronks/component/meshrenderer.h"
 #include "bronks/core/modelloader.h"
 #include "bronks/core/scene.h"
+#include "bronks/resource/materials/colormaterial.h"
+#include "bronks/resource/materials/texture2dmaterial.h"
 #include "bronks/resource/mesh.h"
 #include "bronks/resource/shader.h"
 #include "bronks/resource/texture.h"
@@ -27,8 +29,9 @@ int main()
     int n = 10;
     Object *grass[n];
     Program p2(vs, fs5);
-    Material mat(&p2);
-    mat.setTexture(&tex);
+    Texture2dMaterial tex_mat_data;
+    tex_mat_data.setTexture(&tex);
+    Material mat(&p2, &tex_mat_data);
     for (int i=0; i<n; ++i)
     {
         grass[i] = new Object(scene);
@@ -41,7 +44,7 @@ int main()
     light_obj.getNode().setPosition({ -5.0f, 0.0f, 0.0f });
     light_obj.getNode().setScale({ 0.2f, 0.2f, 0.2f});
     Program p3(vs, fs3);
-    Material mat3(&p3);
+    Material mat3(&p3, new ColorMaterial());
     MeshRenderer light_mr(&Mesh::cube(), &mat3);
     light_obj.addComponent(light_mr);
     PointLight light;

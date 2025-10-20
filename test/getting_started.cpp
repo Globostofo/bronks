@@ -4,6 +4,8 @@
 #include "bronks/core/object.h"
 #include "bronks/core/scene.h"
 #include "bronks/input/inputmanager.h"
+#include "bronks/resource/materials/material.h"
+#include "bronks/resource/materials/texture2dmaterial.h"
 #include "bronks/resource/mesh.h"
 #include "bronks/resource/shader.h"
 #include "bronks/resource/texture.h"
@@ -17,10 +19,11 @@ Scene scene({ "Getting Started" });
 int main()
 {
     Program p(Shader("res/shaders/VertexShader.vert", GL_VERTEX_SHADER), Shader("res/shaders/FragmentShader.frag", GL_FRAGMENT_SHADER));
-    Material mat(&p);
     Texture t1 = Texture::loadFromFile("res/textures/awesomeface.png"),
             t2 = Texture::loadFromFile("res/textures/container.jpg");
-    mat.setTexture(&t2);
+    Texture2dMaterial mat_data;
+    mat_data.setTexture(&t2);
+    Material mat(&p, &mat_data);
 
     Object rect(scene);
     rect.getNode().setPosition(glm::vec3(2.0f, 0.0f, -2.0f));
