@@ -113,9 +113,6 @@ vec3 computeSpotLight(SpotLight light, vec3 normal, vec3 viewDir)
 
 void main()
 {
-    if (texture(material.diffuse, texCoords).a == 0)
-        discard;
-
     vec3 outputColor = vec3(0.0);
 
     vec3 norm = normalize(normal);

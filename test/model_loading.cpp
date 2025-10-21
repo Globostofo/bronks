@@ -16,8 +16,8 @@ int main()
 {
     Shader vs("res/shaders/VertexShader.vert", GL_VERTEX_SHADER),
            fs3("res/shaders/FragmentShader3.frag", GL_FRAGMENT_SHADER),
-           fs4("res/shaders/FragmentShader4.frag", GL_FRAGMENT_SHADER);
-    Program p(vs, fs4);
+           fs5("res/shaders/FragmentShader5.frag", GL_FRAGMENT_SHADER);
+    Program p(vs, fs5);
 
     Object backpack = ModelLoader::loadModel(scene, p, "res/models/backpack/", "backpack.obj");
 

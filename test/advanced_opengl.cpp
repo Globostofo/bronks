@@ -17,7 +17,7 @@ int main()
 {
     Shader vs("res/shaders/VertexShader.vert", GL_VERTEX_SHADER),
            fs3("res/shaders/FragmentShader3.frag", GL_FRAGMENT_SHADER),
-           fs5("res/shaders/FragmentShader5.frag", GL_FRAGMENT_SHADER),
+           fs6("res/shaders/FragmentShader6.frag", GL_FRAGMENT_SHADER),
            fs("res/shaders/DepthFragmentShader.frag", GL_FRAGMENT_SHADER);
 
     Texture tex = Texture::loadFromFile("res/textures/grass.png");
@@ -28,7 +28,7 @@ int main()
 
     int n = 10;
     Object *grass[n];
-    Program p2(vs, fs5);
+    Program p2(vs, fs6);
     Texture2dMaterial tex_mat_data;
     tex_mat_data.setTexture(&tex);
     Material mat(&p2, &tex_mat_data);
