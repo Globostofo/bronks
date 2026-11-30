@@ -2,6 +2,12 @@
 
 Tiny C++ graphics library based on OpenGL, inspired by https://learnopengl.com/.
 
+## Screenshots
+
+| Model loading (Assimp) | Lighting (point lights, textured containers) |
+| --- | --- |
+| ![Model loading](docs/images/model-loading.png) | ![Lighting](docs/images/lighting.png) |
+
 ## Compilation (for Debian)
 
 > Tested with Kubuntu 22.04 and 24.04 LTS
